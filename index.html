@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rishith Chintala, marketing and photography portfolio</title>
+<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for Getty Images work, Team 9477 branding, a photo diary, experience and contact. Also known as a personal site or transit map portfolio.">
+<meta name="description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship.">
+<link rel="canonical" href="https://120974.github.io/Portfolio-V2-Final/">
+<meta property="og:type" content="website"><meta property="og:title" content="Rishith Chintala"><meta property="og:description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship."><meta property="og:url" content="https://120974.github.io/Portfolio-V2-Final/"><meta property="og:image" content="https://120974.github.io/Portfolio-V2-Final/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006a50'/%3E%3Cpath d='M16 0v32' stroke='%23e8283c' stroke-width='7'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2312152f' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@450;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mat:#006a50;--deep:#004a38;--navy:#1d2250;--ink:#12152f;--white:#fff;--pale:#cbd8ec;--sun:#ffcf5c;--coral:#f2476a;--mint:#8fd3ab;--g:48px;--x0:56px}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth;background:var(--mat)}
+body{margin:0;background:var(--mat);color:var(--white);font:450 17px/1.55 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{line-height:1.05;text-wrap:balance;letter-spacing:-.015em}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+
+/* station sign menu */
+nav{position:sticky;top:0;z-index:9;background:var(--ink);border-top:5px solid var(--white);display:flex;align-items:center;gap:20px;padding:0 max(16px,var(--x0));height:59px}
+nav b{font-size:19px;font-weight:700;white-space:nowrap;margin-right:auto}
+nav b a{text-decoration:none}
+nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav div a{flex:none;text-decoration:none;font-weight:600;font-size:16px;padding:0 13px;height:44px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+nav div a::before{content:"";width:12px;height:12px;border-radius:50%;border:3px solid currentColor}
+nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{background:currentColor}
+
+/* the mat */
+#mat{position:relative;overflow:clip}
+#grid{position:absolute;left:var(--x0);right:var(--x0);top:var(--g);bottom:var(--g);
+ background:linear-gradient(90deg,#ffffffc4 1.5px,transparent 0) 0 0/calc(var(--g)*2) 100%,linear-gradient(#ffffffc4 1.5px,transparent 0) 0 0/100% calc(var(--g)*2),linear-gradient(90deg,#ffffff5e 1px,transparent 0) 0 0/var(--g) 100%,linear-gradient(#ffffff5e 1px,transparent 0) 0 0/100% var(--g);
+ border-right:1.5px solid #ffffffc4;border-bottom:1.5px solid #ffffffc4}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#net text{font:600 17px "Inter Tight",Helvetica,Arial,sans-serif;fill:#fff;paint-order:stroke;stroke:var(--mat);stroke-width:9px;stroke-linejoin:round}
+#net .num text{font-weight:700;font-size:15px;stroke:none}
+#net .deg{font-size:15px;stroke-width:12px}
+#cars{position:absolute;inset:0;pointer-events:none}
+#under{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+#under path{fill:none}.shade{stroke:#003528;stroke-linecap:round}.skin{stroke:#7d88c4}.bellows{stroke:#12152f}
+#net .ln{font-weight:800}
+#board{border-top:2px solid #ffffff59;font-weight:600;font-size:calc(var(--u)*17);line-height:1.25}
+#board div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7em;align-items:center;min-height:2.4em;border-bottom:1px solid #ffffff2e}#board div:first-child{font-weight:450;font-size:.9em;min-height:2.2em;grid-template-columns:minmax(0,1fr)}
+#board i{width:1.06em;height:1.06em;border-radius:50%}#board small{font-size:.88em;font-weight:450;color:#cbd8ec;margin-left:.5em}#board span{color:var(--sun);font-variant-numeric:tabular-nums;font-weight:700}
+.name .btns{margin:0;gap:calc(var(--u)*12)}.name .btn{font-size:calc(var(--u)*17);min-height:max(44px,calc(var(--u)*46));padding:0 1.15em}
+.car{position:absolute;left:0;top:0;will-change:transform}
+.car svg{display:block;overflow:visible}
+
+/* sections sit on the grid */
+.hero{pointer-events:none;position:relative;padding:calc(var(--g)*2) calc(var(--x0) + var(--g)) 0}
+.name{--u:1px;width:var(--sign,480px);position:relative;pointer-events:auto;container-type:inline-size;background:var(--ink);box-shadow:12px 14px 0 var(--deep);display:flex;flex-direction:column}
+.name::before{content:"";flex:none;height:calc(var(--u)*6);background:#fff;margin-top:calc(var(--u)*12)}
+.name>div{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*14);padding:calc(var(--u)*18) 5.5cqw calc(var(--u)*24)}
+#net a{pointer-events:auto;cursor:pointer}#net a:hover text,#net a:focus-visible text{fill:var(--sun);text-decoration:underline;text-underline-offset:4px}#net a:focus-visible{outline:3px solid var(--sun)}#net a rect{fill:transparent}
+.name h1{font-size:11.7cqw;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap;margin-left:-.04em}
+.name p{font-size:calc(var(--u)*17);line-height:1.42;color:#e4e9f6}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{font:600 17px/1 "Inter Tight",Helvetica,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--white);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.y{background:var(--sun)}.btn:hover{background:var(--pale)}.btn.y:hover{background:#ffe199}.btn:active{transform:translateY(2px)}.btn:disabled{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80;background:var(--mat);cursor:default;transform:none}
+.stop{position:relative;padding-top:calc(var(--g)*5);--l:1;--r:1;padding-left:calc(var(--x0) + var(--g)*var(--l));padding-right:calc(var(--x0) + var(--g)*var(--r))}
+#getty,#diary{padding-top:calc(var(--g)*2)}.stop.right{--r:4}.stop.left{--l:4}
+.stop>h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.03em;background:var(--mat);width:fit-content;padding-right:18px;min-height:calc(var(--g)*2);display:flex;align-items:center}
+.stop>.lead{background:var(--mat);width:fit-content;max-width:calc(var(--g)*14);padding:2px 14px 14px 0;font-size:19px;line-height:1.5}
+.paper{color:var(--ink);background:var(--white);box-shadow:12px 14px 0 var(--deep);padding:clamp(22px,3vw,44px);position:relative}
+.paper h3{font-size:22px;font-weight:700}
+.paper p{max-width:62ch}p{text-wrap:pretty}
+
+/* Getty */
+.getty{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--g)*.75);align-items:center;margin-top:14px}
+.facts{border-top:3px solid var(--ink);margin-top:26px}
+.facts div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #12152f40;align-items:baseline}.facts div:last-child{border:0;padding-bottom:0}
+.facts dd{font-weight:700;font-size:18px;line-height:1.3}
+.cam{border:0;background:none;padding:0;cursor:pointer;display:block;width:100%;color:inherit;position:relative;font:inherit}
+.cam svg{width:100%;display:block;overflow:visible}
+.cam #shut{transition:transform .12s}.cam:active #shut{transform:translateY(5px)}
+.print{position:absolute;left:29%;top:0;width:46%;background:#fff;padding:4% 4% 13%;box-shadow:7px 8px 0 var(--deep);transform:translateY(-32%)}
+.print svg{background:var(--mat);overflow:hidden}
+.print.go{animation:eject .8s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes eject{0%{transform:translateY(45%)}}
+.camwrap{padding-top:19%}
+.hint{display:block;width:fit-content;margin-inline:auto;padding:0 10px;text-align:center;font-weight:600;margin-top:14px;color:#fff;background:var(--mat)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
+.slot{aspect-ratio:4/3;background:var(--mat);border:2.5px dashed #fff;display:grid;place-content:center;text-align:center;font-weight:700;font-size:20px;line-height:1.3}
+.slot small{display:block;font-weight:450;font-size:16px}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot:has(img){display:block;border:10px solid #fff;box-shadow:10px 12px 0 var(--deep)}
+.steps{margin-top:var(--g);background:var(--pale);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:0}
+.steps li{padding:0 22px;position:relative}
+.steps li::before{content:"";position:absolute;top:8px;left:0;right:0;height:8px;background:var(--navy)}
+.steps li:first-child::before{left:32px}.steps li:last-child::before{right:calc(100% - 36px)}
+.steps li::after{content:"";position:absolute;top:0;left:22px;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--navy)}
+.steps h3{margin:40px 0 6px}
+
+/* 9477 */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);margin-top:14px;align-items:stretch}
+.team .paper{background:var(--sun);align-self:center}
+.team .paper p+p{margin-top:12px}
+.bots{position:relative;display:grid;align-content:space-evenly;gap:18px}
+.bots svg{width:min(66%,300px);overflow:visible;filter:drop-shadow(9px 11px 0 var(--deep))}
+.die{fill:#fff;stroke:#fff;stroke-width:34;stroke-linejoin:round}.no{font:800 78px 'Inter Tight',Helvetica,Arial,sans-serif;fill:#fff}
+.bots svg:first-child{rotate:-5deg}.bots svg:last-child{justify-self:end;rotate:4deg}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
+.awards .paper{background:var(--navy);color:#fff;padding:26px}
+.awards h3{font-size:24px}.awards p{margin-top:8px;color:#dfe6f6}
+.awards .paper:last-child{background:var(--white);color:var(--ink)}.awards .paper:last-child p{color:inherit}
+
+/* the photo train */
+.diary{padding-inline:0}
+.diary>h2,.diary>.lead{margin-left:calc(var(--x0) + var(--g)*4)}
+.reel{position:relative;margin-left:calc(var(--x0) + var(--g)*4);margin-top:var(--g);background:var(--deep);border:3px solid #fff;border-right:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.consist{--h:clamp(250px,30vw,370px);width:max-content;display:flex;align-items:center;padding:34px 90px 50px clamp(30px,5vw,70px);gap:26px;position:relative;
+ background:linear-gradient(#cbd8ec,#cbd8ec) 0 26%/100% 6px no-repeat,linear-gradient(#cbd8ec,#cbd8ec) 0 70%/100% 6px no-repeat,repeating-linear-gradient(90deg,#fff 0 14px,transparent 0 44px) 0 50%/100% 72% no-repeat}
+.unit{flex:none;height:var(--h);position:relative;scroll-snap-align:center;filter:drop-shadow(12px 16px 0 #071c1a)}
+.unit svg{height:100%;display:block}
+.coach{width:calc(var(--h)*1.72);background:#fff;border-radius:12px;box-shadow:inset 0 10px 0 #fff,inset 0 -10px 0 #fff,inset 0 17px 0 var(--pale),inset 0 -17px 0 var(--pale)}
+.coach::before{content:"";position:absolute;inset:26px 0;background:var(--navy)}
+.coach::before{z-index:0}.unit+.unit::after{content:"";position:absolute;top:11%;bottom:11%;left:-26px;width:26px;background:repeating-linear-gradient(90deg,#12152f 0 5px,#3a4070 5px 7px)}.tail svg{transform:scaleX(-1)}
+.coach svg{position:absolute;top:26px;height:calc(100% - 52px);width:auto}
+.coach svg:nth-of-type(1){left:0}.coach svg:nth-of-type(2){right:0;transform:scaleX(-1)}
+.pane{position:absolute;inset:40px 15%;border:3px dashed #fff;display:grid;place-content:center;text-align:center;font-weight:700;font-size:21px;line-height:1.3;background:#2b3270}
+.pane small{display:block;font-weight:450;font-size:16px}
+.pane:has(img){border:7px solid #fff;display:block}.pane img{width:100%;height:100%;object-fit:cover;display:block}
+.turn{display:flex;gap:12px;margin:24px 0 0 calc(var(--x0) + var(--g)*4)}
+
+/* about */
+.about{margin-top:14px;padding:0;background:var(--white)}
+.about .intro{background:var(--pale);padding:clamp(22px,3vw,44px);font-size:20px;line-height:1.5}
+.jobs{padding:clamp(22px,3vw,44px)}
+.jobs li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 18px;padding-bottom:28px;position:relative}
+.jobs li::before{content:"";width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--navy);z-index:1}
+.jobs li:not(:last-child)::after{content:"";position:absolute;left:10px;top:14px;bottom:-14px;width:8px;background:var(--navy)}
+.jobs li.now::before{border-color:var(--coral)}
+.jobs li:last-child{padding:0}
+.jobs span{font-weight:600;white-space:nowrap}
+.jobs p{grid-column:2/-1}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;background:var(--navy);color:#fff;padding:clamp(22px,3vw,44px)}
+.kit h3{margin-bottom:8px}
+
+.end{padding-bottom:calc(var(--g)*5)}
+.last{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--g);align-items:center}
+.tk{rotate:-2deg;filter:drop-shadow(12px 14px 0 var(--deep))}
+.ticket{color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 54px;background:#fff;-webkit-mask:radial-gradient(circle 15px at calc(100% - 78px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 15px at calc(100% - 78px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 15px at calc(100% - 78px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 15px at calc(100% - 78px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket>div{padding:24px 18px 24px 28px;margin-right:24px;border-right:2px dashed #12152f55}.ticket>svg{width:100%;height:100%}
+.ticket b{font-size:26px;font-weight:800;letter-spacing:-.02em}.ticket dl{margin-top:10px}.ticket dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:5px 0;align-items:baseline}.ticket dt{font-size:15px}.ticket dd{font-weight:700;line-height:1.25}
+.end .big{display:grid;gap:8px;justify-items:start;margin-top:10px;font-size:clamp(19px,2.2vw,30px);font-weight:700;line-height:1.3}
+.end .big a{background:var(--mat);text-underline-offset:.16em;text-decoration-thickness:3px;overflow-wrap:anywhere;padding-block:6px}
+@media(max-width:1159px){
+ .name{width:auto}.stop{padding-top:calc(var(--g)*3)}
+ .stop,.stop.right,.stop.left{--l:3;--r:.5}
+ .diary,.stop.diary{padding-inline:0}.diary>h2,.diary>.lead,.turn,.reel{margin-left:calc(var(--x0) + var(--g)*3)}.diary>.lead{margin-right:16px}
+}
+@media(max-width:899px){
+ .team,.awards,.last{grid-template-columns:minmax(0,1fr)}.awards{gap:18px}.bots{grid-template-columns:1fr 1fr;align-items:end;padding:12px 6px}.bots svg{width:min(88%,260px)}.tk{max-width:460px}
+ nav div a::before{display:none}nav div a{padding:0 10px;font-size:15px}
+ nav b{font-size:17px}nav{gap:10px}
+ 
+ 
+ .getty{grid-template-columns:minmax(0,1fr)}.cam{max-width:380px;margin:auto}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+ .steps li:nth-child(2)::before{right:0}.steps li:nth-child(3)::before{left:0}
+}
+@media(max-width:599px){
+ body{font-size:16px}nav{padding:0 6px}nav b{display:none}nav div{width:100%}nav div a{padding:0 9px}nav div a::before{display:block}
+ .slots{gap:8px}.slot{aspect-ratio:3/4;font-size:16px;padding:4px}.slot small{font-size:14px;line-height:1.25}.slots:has(img){grid-template-columns:minmax(0,1fr);gap:var(--g)}.slot:has(img){aspect-ratio:4/3;padding:0}
+ .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.end .big{font-size:17px}.ticket>div{padding:20px 10px 20px 18px}.ticket dl div{grid-template-columns:1fr;gap:0}.ticket{grid-template-columns:minmax(0,1fr) 42px}.tk{filter:drop-shadow(7px 8px 0 var(--deep))}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
+ #net text{font-size:15px;stroke-width:7px}#net .num text{font-size:10px}#net .deg{font-size:13px}
+ .hero{padding-inline:calc(var(--x0) + 4px)}.name{box-shadow:7px 8px 0 var(--deep)}#board small{display:none}
+ .stop,.stop.right,.stop.left{--l:2.1;--r:.1}
+ .diary,.stop.diary{padding-inline:0}.diary>h2,.diary>.lead,.turn,.reel{margin-left:calc(var(--x0) + var(--g)*2.1)}
+ .paper{box-shadow:7px 8px 0 var(--deep)}
+ .team,.awards,.kit,.steps{grid-template-columns:minmax(0,1fr)}
+ .steps{row-gap:0;padding-left:22px}.steps li{padding:0 0 22px 44px}.steps li:last-child{padding-bottom:0}
+ .steps h3{margin-top:0}
+ .steps li::before,.steps li:nth-child(n)::before{left:8px;right:auto;width:8px;height:auto;top:12px;bottom:-12px}.steps li:last-child::before{display:none}
+ .steps li::after{left:0}
+ .jobs li{grid-template-columns:28px minmax(0,1fr);gap:2px 14px}.jobs span,.jobs p{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print.go{animation:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="fan"><circle r="9" fill="#12152f"/><circle r="7" fill="none" stroke="#4a5594" stroke-width="1.4"/><path d="M0-6V6M-6 0H6M-4.2-4.2 4.2 4.2M4.2-4.2-4.2 4.2" stroke="#4a5594" stroke-width="1.5"/><circle r="2.2" fill="#4a5594"/></g>
+<g id="botA"><path class="die" d="M818 418 1045 264 1080 270 1412 358 1437 364 1437 636 1487 652 1487 740 1287 889 818 775z"/><path fill="#2b56ad" stroke="#2b56ad" stroke-width="8" stroke-linejoin="round" d="M823 680 1040 545 1482 653 1287 792z"/><path fill="#8f9db6" d="M985 668 1090 575 1270 620 1180 712z"/><path fill="#a9b6cc" d="M914 362 929 358 945 366 945 646 914 640z"/><path fill="#93a1bb" d="M936 366 945 366 945 646 936 644z"/><path fill="#a9b6cc" d="M1043 269 1060 265 1077 273 1077 566 1043 560z"/><path fill="#93a1bb" d="M1068 273 1077 273 1077 566 1068 564z"/><path fill="#21304b" d="M1093 337 1110 331 1140 339 1140 520 1093 510z"/><path d="M1077 308L1404 381" stroke="#c1cadb" stroke-width="19"/><path fill="#ee5324" d="M898 640 1012 552 1030 556 1030 584 942 648z"/><path fill="#21304b" stroke="#21304b" stroke-width="6" stroke-linejoin="round" d="M940 572 976 548 1007 557 1007 660 940 640z"/><path fill="#21304b" stroke="#21304b" stroke-width="6" stroke-linejoin="round" d="M1030 545 1079 560 1079 612 1058 629 1030 620z"/><path fill="#21304b" d="M1305 466 1334 474 1334 520 1305 500z"/><path d="M1355 488L1372 492" stroke="#c1cadb" stroke-width="18"/><path fill="#ee5324" d="M1305 470v-52a21 23 0 0 1 42 0v46z"/><path fill="#ffa02b" d="M1367 498a22 23 0 0 1 36-18v38a22 23 0 0 1-36-20z"/><path fill="#21304b" d="M1060 443 1310 494Q1352 502 1352 550 1350 602 1316 612L1010 552Q1002 478 1060 443z"/><path fill="#374463" d="M1060 443 1310 494 1290 512 1036 460z"/><path fill="#21304b" d="M1226 575 1262 590 1262 680 1226 690z"/><path fill="#a9b6cc" d="M1404 364 1412 358 1436 363 1436 655 1404 674z"/><path fill="#93a1bb" d="M1427 362 1436 363 1436 655 1427 661z"/><path fill="#ee5324" stroke="#ee5324" stroke-width="4" stroke-linejoin="round" d="M1341 625 1366 638 1366 684 1341 688z"/><path fill="#21304b" stroke="#21304b" stroke-width="4" stroke-linejoin="round" d="M1370 636 1384 625 1402 634 1402 672 1370 690z"/><path fill="#a9b6cc" d="M1334 425 1358 430 1358 640 1334 650z"/><path fill="#ee5324" d="M1222 682 1300 632 1300 672 1240 722 1222 720z"/><path fill="#21304b" stroke="#21304b" stroke-width="4" stroke-linejoin="round" d="M1296 622 1340 614 1340 706 1272 752 1222 752 1222 722 1244 722 1296 676z"/><path fill="#3767c0" d="M860 672 1225 752 1225 790 860 720z"/><path fill="#3460b4" stroke="#3460b4" stroke-width="8" stroke-linejoin="round" d="M822 700 1287 796 1287 885 822 772z"/><path fill="#2a509f" stroke="#2a509f" stroke-width="8" stroke-linejoin="round" d="M1287 796 1483 656 1483 738 1287 885z"/><path fill="#4274cf" stroke="#4274cf" stroke-width="4" stroke-linejoin="round" d="M1226 756 1287 752 1474 645 1483 653 1287 795 1226 780z"/><path fill="#21304b" d="M880 633 1130 690Q1140 655 1180 650L1200 655V745L880 664Q866 690 876 706V790L860 782V758Q836 740 848 690 858 640 880 633z"/><path fill="#21304b" stroke="#21304b" stroke-width="4" stroke-linejoin="round" d="M866 704 1222 788 1222 842 866 762z"/><path fill="#ee5324" d="M866 712q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M904 722q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M942 731q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M980 741q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1018 750q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1056 760q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1094 770q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1132 779q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1170 789q3-9 16-7v58q-11 0-16-7z"/><path fill="#21304b" d="M1196 790 1221 790 1221 873 1198 860z"/><path d="M1200 536L1344 432" stroke="#a9b6cc" stroke-width="22"/><path d="M1344 432L1420 370" stroke="#a9b6cc" stroke-width="22"/><path d="M832 424L1046 278" stroke="#c1cadb" stroke-width="22"/><path d="M846 461L1190 543" stroke="#c1cadb" stroke-width="19"/><path fill="#a9b6cc" d="M818 420 832 416 847 424 847 703 818 697z"/><path fill="#93a1bb" d="M838 424 847 424 847 703 838 701z"/><path fill="#a9b6cc" d="M1271 486 1283 482 1296 474 1296 760 1271 754z"/><path fill="#93a1bb" d="M1287 474 1296 474 1296 760 1287 758z"/><path fill="#a9b6cc" d="M1185 530 1203 526 1222 534 1222 796 1185 790z"/><path fill="#93a1bb" d="M1213 534 1222 534 1222 796 1213 794z"/><text class="no" transform="matrix(.65 -.41 0 1 1354 814)">9477</text></g><g id="botB"><path class="die" d="M82 688 396 504 468 500 428 418 345 388 210 300 177 310 138 285 138 235 177 214 218 232 292 262 288 160 329 128 368 140 495 218 550 214 600 245 600 300 592 320 592 500 640 500 664 525 664 588 752 620 752 712 527 896 82 788z"/><path fill="#ee5324" stroke="#ee5324" stroke-width="8" stroke-linejoin="round" d="M87 690 398 508 747 621 527 794z"/><path fill="#7f2c20" d="M176 679 398 539 695 633 522 764z"/><path fill="#21304b" d="M262 698 423 574 655 642 522 764z"/><path fill="#8794ae" d="M423 553 535 587 535 606 423 574z"/><path fill="#a9b6cc" d="M386 544 398 538 423 545 423 744 386 736z"/><path fill="#21304b" d="M432 410 524 350 622 570 622 682 594 712 540 640z"/><path fill="#8d9ab3" d="M622 545 658 545 658 664 622 690z"/><path fill="#c1cadb" d="M622 545 648 545 648 672 622 690z"/><path fill="#ffa02b" d="M617 545v-22a23 23 0 0 1 46 0v22q-23 13-46 0z"/><path fill="#a9b6cc" d="M554 300 589 300 589 734 554 760z"/><path fill="#c1cadb" d="M554 300 580 300 580 740 554 760z"/><path fill="#96a4bd" stroke="#96a4bd" stroke-width="8" stroke-linejoin="round" d="M534 599 586 604 586 716 534 714z"/><path fill="#c1cadb" stroke="#c1cadb" stroke-width="6" stroke-linejoin="round" d="M534 599 553 601 553 718 534 714z"/><path fill="#ee5324" stroke="#ee5324" stroke-width="6" stroke-linejoin="round" d="M87 690 176 679 522 764 695 633 747 621 527 794z"/><path fill="#a52f1b" stroke="#a52f1b" stroke-width="8" stroke-linejoin="round" d="M86 692 527 798 527 892 86 785z"/><path fill="#8c2817" stroke="#8c2817" stroke-width="8" stroke-linejoin="round" d="M527 798 748 624 748 710 527 892z"/><path fill="#374463" d="M205 226 372 316Q392 326 412 317L440 299Q458 286 444 274L352 206 362 136 500 230Q529 262 529 330 520 414 428 415 388 413 350 388L205 293z"/><ellipse cx="426" cy="355" rx="36" ry="39" fill="#1a2740"/><path fill="#ee5324" d="M526 300 497 290Q486 284 486 262 486 214 520 212L548 220z"/><path fill="#21304b" d="M519 268Q521 226 550 223L586 234Q602 246 601 276 598 312 574 317L526 301Q518 292 519 268z"/><path fill="#21304b" d="M136 245a41 31 0 0 1 82 0v34a41 31 0 0 1-82 0z"/><path fill="#ee5324" d="M136 248q41 30 82 0v21q-41 30-82 0z"/><path fill="#21304b" d="M288 159a41 31 0 0 1 82 0v34a41 31 0 0 1-82 0z"/><path fill="#ee5324" d="M288 162q41 30 82 0v21q-41 30-82 0z"/><text class="no" transform="matrix(.82 .197 0 1 362 837)">9477</text></g>
+</defs></svg>
+<nav aria-label="Stops"><b><a href="#top">Rishith Chintala</a></b><div><a href="#getty">Getty Images</a><a href="#team-9477">Team 9477</a><a href="#diary">Photo diary</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<main id="mat"><div id="grid"></div><svg id="net" role="group" aria-label="Subway map on a cutting mat. The blue photography line and the gold design line cross at a stop called Marketing, then run beside the red portfolio line down the whole page."></svg><svg id="under" aria-hidden="true"></svg><div id="cars" aria-hidden="true"></div>
+
+<section class="hero" id="top"><div class="name"><div><h1>Rishith Chintala</h1>
+<p>I'm a first-year marketing student at Georgia State. I shoot stock photography for Getty Images, and I led design and documentation for an award-winning robotics team.</p>
+<div id="board" aria-hidden="true"><div>Next trains at Marketing</div>
+<div><i style="background:#f7b81f"></i><b>Design<small>to Contact</small></b><span id="due-gold"></span></div>
+<div><i style="background:#2f95ea"></i><b>Photography<small>to Studio</small></b><span id="due-blue"></span></div>
+<div><i style="background:#e8283c"></i><b>Portfolio<small>every stop</small></b><span>Scroll to ride</span></div></div>
+<div class="btns"><a class="btn y" href="#getty">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div></div></section>
+
+<section class="stop right" id="getty"><h2>Stock photography for Getty Images</h2>
+<div class="getty"><div class="paper"><p style="font-size:20px;line-height:1.45">A stock photo only works if someone needs it. Before I shoot, I look at visual trends and buyer demand, then choose subjects brands and agencies can use.</p><p style="margin-top:14px">Every image has to meet Getty's quality and licensing standards before it goes into the library.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Contributing photographer</dd></div><div><dt>When</dt><dd>August 2025 to now</dd></div><div><dt>Shoots</dt><dd>Studio, travel, product</dd></div></dl></div>
+<div class="camwrap"><button class="cam" id="cam" type="button" aria-label="Press the camera shutter to print a new picture"><span class="print" id="print"></span>
+<svg viewBox="0 0 400 330" aria-hidden="true" style="position:relative"><g transform="translate(12 14)" fill="#004a38"><path d="M22 96h356q14 0 14 14v62q0 14-14 14H112q-6 42-46 42-52 0-52-48v-70q0-14 8-14z"/><path d="M156 180h162v130H156z"/></g>
+<path fill="#23243a" d="M22 96h356q14 0 14 14v62q0 14-14 14H112q-6 42-46 42-52 0-52-48v-70q0-14 8-14z"/><path fill="#393b57" d="M22 96h356q14 0 14 14v6H12q0-20 10-20z"/>
+<path fill="#12152f" d="M206 104h62v44h-62z"/><path d="M212 112h50M212 140h50" stroke="#9aa3c4" stroke-width="5"/>
+<g><circle cx="334" cy="142" r="26" fill="#12152f"/><circle cx="334" cy="142" r="19" fill="#4b4f73"/><path d="M334 126v12" stroke="#fff" stroke-width="4"/></g>
+<g><circle cx="134" cy="142" r="24" fill="#12152f"/><circle cx="134" cy="142" r="17" fill="#4b4f73"/></g>
+<circle cx="62" cy="184" r="27" fill="#12152f"/><g id="shut"><circle cx="62" cy="184" r="19" fill="#f2476a"/><path d="M51 178q5-8 13-8" stroke="#ffb3c2" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<path fill="#ff8a3c" d="M160 186h154v11H160z"/><path fill="#12152f" d="M156 197h162v113q0 8-8 8H164q-8 0-8-8z"/><path fill="#393b57" d="M156 197h34v121h-26q-8 0-8-8z"/><path stroke="#5a5f88" stroke-width="4" d="M168 222v44M180 222v44M192 222v44M204 222v44M216 222v44M228 222v44M240 222v44M252 222v44M264 222v44M276 222v44M288 222v44M300 222v44"/><path fill="#cbd8ec" d="M156 288h162v5H156z"/>
+</svg><span class="hint">Press the shutter</span></button></div></div>
+<div class="slots" id="licensed"></div>
+<ul class="paper steps"><li><h3>Research</h3><p>Study trends and buyer demand to choose subjects.</p></li><li><h3>Shoot</h3><p>Plan the concept, then shoot it in studio or on location.</p></li><li><h3>Edit</h3><p>Finish the files in Lightroom and Photoshop.</p></li><li><h3>Get found</h3><p>Write the keywords and descriptions buyers search for.</p></li></ul>
+</section>
+
+<section class="stop left" id="team-9477"><h2>Branding for robotics Team 9477</h2>
+<div class="team"><div class="paper"><p style="font-size:20px;line-height:1.45">I designed the graphics and visual branding for a FIRST Robotics team in Suwanee, Georgia, and led its documentation.</p><p>Three of us on the business team covered branding, graphic design and finances. I also designed and prototyped robot mechanisms, including piston shooters and game-piece intakes.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Documentation lead</dd></div><div><dt>When</dt><dd>August 2024 to May 2026</dd></div><div><dt>Tools</dt><dd>Illustrator, Canva</dd></div></dl></div>
+<div class="bots" role="img" aria-label="Paper cutouts of the two Team 9477 robots: a blue one with a clear frame, launcher drum and striped intake roller, and a red one with a two-pronged arm on a tall mast"><svg viewBox="796 242 716 672"><use href="#botA"/></svg><svg viewBox="60 104 716 816"><use href="#botB"/></svg></div></div>
+<div class="awards"><div class="paper"><h3>Industrial Design Award</h3><p>Won by the team, sponsored by General Motors.</p></div><div class="paper"><h3>Excellence in Engineering Award</h3><p>Won by the team.</p></div><div class="paper"><h3>Back as a mentor</h3><p>Since August 2026 I've helped about 40 students with design, documentation and team operations.</p></div></div>
+</section>
+
+<section class="stop left diary" id="diary"><h2>Photo diary</h2><p class="lead">I'm a hobbyist too. Nobody asked for these and nobody's licensing them.</p>
+<div class="reel" id="reel" tabindex="0" role="group" aria-label="Personal photos on a train, scroll sideways"><div class="consist" id="consist"></div></div>
+<div class="turn"><button class="btn" type="button" id="prev">Previous</button><button class="btn" type="button" id="next">Next</button></div></section>
+
+<section class="stop right" id="about"><h2>Marketer, photographer, robot builder</h2>
+<div class="paper about"><p class="intro" style="max-width:none">I'm studying for a B.B.A. in Marketing at Georgia State's J. Mack Robinson College of Business and expect to graduate in May 2030.</p>
+<ul class="jobs">
+<li class="now"><h3>Mentor, FIRST Robotics Team 9477</h3><span>Aug 2026 to now</span><p>Design, documentation and team operations.</p></li>
+<li class="now"><h3>Contributing Photographer, Getty Images</h3><span>Aug 2025 to now</span><p>Trend research, commercial shoots, editing and keywording.</p></li>
+<li><h3>Documentation Lead, FIRST Robotics Team 9477</h3><span>Aug 2024 to May 2026</span><p>Team graphics, visual branding and robot mechanisms.</p></li>
+<li><h3>Engineering Intern, Lambert High School</h3><span>Aug 2024 to May 2026</span><p>Built 3D and architectural models, ran CNC and laser equipment, and wrote guides to train students.</p></li>
+<li class="now"><h3>Competitor and Assistant Instructor, Georgia Kendo Association</h3><span>Jun 2021 to now</span><p>Regional tournaments, and teaching beginners the fundamentals.</p></li></ul>
+<div class="kit"><div><h3>Design and photo</h3><p>Illustrator, Photoshop, Lightroom, Canva, photo editing</p></div><div><h3>Marketing</h3><p>Brand identity, trend research, visual storytelling, sponsor outreach, image SEO</p></div><div><h3>Workshop</h3><p>3D modeling, 3D printing, CNC and laser cutting</p></div></div></div></section>
+
+<section class="stop left end" id="contact"><h2>Last stop. Say hi.</h2><p class="lead">I'm looking for a marketing internship in spring or summer 2027.</p>
+<div class="last"><div><div class="big"><a href="mailto:rishith.chintala@gmail.com">rishith.chintala@gmail.com</a><a href="https://www.linkedin.com/in/pigonproductions/">linkedin.com/in/pigonproductions</a></div>
+<div class="btns"><button class="btn y" type="button" id="copy">Copy email</button></div></div>
+<div class="tk"><div class="ticket"><div><b>Single ride</b><dl><div><dt>Passenger</dt><dd>Rishith Chintala</dd></div><div><dt>From</dt><dd>Georgia State, Atlanta</dd></div><div><dt>To</dt><dd>Your marketing team</dd></div><div><dt>Valid</dt><dd>Spring or summer 2027</dd></div></dl></div><svg viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8283c" d="M0 0h20v200H0z"/><path fill="#2f95ea" d="M20 0h20v200H20z"/><path fill="#f7b81f" d="M40 0h20v200H40z"/></svg></div></div></div></section>
+</main>
+<script>{
+/* ---- Photos: put an image path or data URI in src and the dashed outline becomes the picture ---- */
+const licensed=[{src:'',label:'Studio'},{src:'',label:'Travel'},{src:'',label:'Product'}];
+const personal=[{src:'',label:'Atlanta'},{src:'',label:'Kendo'},{src:'',label:'Travel'},{src:'',label:'Friends'},{src:'',label:'Around campus'}];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pic=p=>p.src?`<img src="${p.src}" alt="${p.label}">`:`<span>${p.label}<small>Photo on its way</small></span>`;
+$('#licensed').innerHTML=licensed.map(p=>`<div class="slot">${pic(p)}</div>`).join('');
+
+/* ---- Train drawings, seen from above, 40 units wide. Every train is cab, three cars, cab. ---- */
+const fan=(x,y=0,k=1)=>`<use href="#fan" transform="translate(${x} ${y}) scale(${k})"/>`;
+const slats=(x,n,y,h,c)=>Array.from({length:n},(_,i)=>`<path fill="${c}" d="M${x+i*3.4} ${y}h2v${h}h-2z"/>`).join('');
+const CAB=92,CAR=76,GAP=11,SIZES=[CAB,CAR,CAR,CAR,CAB],LEN=2*CAB+3*CAR+4*GAP;
+const LIV={ // body, trim, nose, roof
+ red:['#fff','#cbd8ec','#e8283c','#1d2250'],gold:['#ffcf5c','#f0a63a','#fff','#1d2250'],blue:['#7cc0f5','#3f8fd6','#fff','#f4f7fb']};
+const kitOf={ // roof equipment, the only part that differs between fleets
+ red:x=>fan(x-17)+slats(x-4,3,-7,14,'#4a5594')+`<circle cx="${x+16}" r="5" fill="#12152f"/><circle cx="${x+16}" r="1.8" fill="#6b77b5"/>`,
+ gold:x=>[-22,-15,-8].map(d=>`<rect x="${x+d}" y="-8" width="5" height="16" rx="2.5" fill="#fff"/>`).join('')+fan(x+13,0,1.05),
+ blue:x=>[-9,-5,-1,3,7].map(y=>`<path fill="#cbd8ec" d="M${x-23} ${y}h46v1.6h-46z"/>`).join('')+[-16,0,16].map((d,i)=>`<circle cx="${x+d}" cy="${i%2?5:-5}" r="3.4" fill="#9fb0d2"/><circle cx="${x+d-.6}" cy="${(i%2?5:-5)-.6}" r="2.6" fill="#fff"/>`).join('')};
+const car=f=>{const [b,t,,r]=LIV[f];return`<rect x="-38" y="-20" width="76" height="40" rx="4" fill="${b}"/><path fill="${t}" d="M-38-16.5h76v3h-76zM-38 13.5h76v3h-76z"/><path fill="${r}" d="M-35-12.5h70v25h-70z"/>${kitOf[f](0)}<path fill="#12152f" d="M-28-19h12v2h-12zM16-19h12v2H16zM-28 17h12v2h-12zM16 17h12v2H16z"/>`};
+const cab=f=>{const [b,t,n,r]=LIV[f];return`<path fill="${b}" d="M-42-20H12C34-20 46-11 46 0S34 20 12 20H-42q-4 0-4-4V-16q0-4 4-4z"/><path fill="${t}" d="M-46-16.5H12C24-16.5 32-14 37-10L35-8C30-12 22-13.5 12-13.5H-46zM-46 16.5H12C24 16.5 32 14 37 10L35 8C30 12 22 13.5 12 13.5H-46z"/><path fill="${r}" d="M-43-12.5H3l5 5v15l-5 5H-43z"/>${kitOf[f](-19)}<path fill="#12152f" d="M13-12Q30-11 36-6V6Q30 11 13 12 18 0 13-12z"/><path fill="#6b77b5" d="M20-10.8 27-9 25 9.6 18.6 11.2Q22 0 20-10.8z"/><path fill="${n}" d="M38-7Q45-4 45 0T38 7Q41 0 38-7z"/>`};
+
+/* ---- The big photo train, same shape as the small red one: cab, cars, cab ---- */
+const nose=`<svg viewBox="0 0 250 200" aria-hidden="true"><path fill="#fff" d="M250 0H130C50 0 0 50 0 100s50 100 130 100h120z"/><path fill="#cbd8ec" d="M250 16H134C70 16 32 58 32 100s38 84 102 84h116z"/><path fill="#1d2250" d="M250 26h-84l-22 18v112l22 18h84z"/><path fill="#1d2250" d="M126 42Q66 52 50 72v56q16 20 76 30-16-58 0-116z"/><path fill="#6b77b5" d="M100 47 74 57l14 88 22 9q-14-54-10-107z"/><path fill="#e8283c" d="M42 74Q14 82 9 100q5 18 33 26-10-26 0-52z"/><path fill="#1d2250" d="M92 20 38 52l6 6 56-28zM92 180 38 148l6-6 56 28z"/><use href="#fan" transform="translate(196 100) scale(3.1)"/><path fill="#4a5594" d="M232 60h6v80h-6zM242 60h6v80h-6z"/></svg>`;
+const gear=`<svg viewBox="0 0 70 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#fan" transform="translate(36 58) scale(2.4)"/><use href="#fan" transform="translate(36 142) scale(2.4)"/><path fill="#4a5594" d="M12 18h48v6H12zM12 176h48v6H12zM16 96h40v8H16z"/></svg>`;
+$('#consist').innerHTML=`<div class="unit">${nose}</div>`+personal.map(p=>`<div class="unit coach">${gear}${gear}<div class="pane">${pic(p)}</div></div>`).join('')+`<div class="unit tail">${nose}</div>`;
+const reel=$('#reel'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const step=d=>reel.scrollBy({left:d*$('.coach').offsetWidth,behavior:still.matches?'auto':'smooth'});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+const ends=()=>{$('#prev').disabled=reel.scrollLeft<4;$('#next').disabled=reel.scrollLeft>reel.scrollWidth-reel.clientWidth-4};reel.addEventListener('scroll',ends,{passive:true});ends();
+reel.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
+
+/* ---- Camera prints ---- */
+const COL={red:'#e8283c',gold:'#f7b81f',blue:'#2f95ea'};
+const shots=[['gold',-45],['red',-30],['blue',45]];let shot=0;
+const develop=()=>{const [f,r]=shots[shot++%3];$('#print').innerHTML=`<svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-40-60V60M-20-60V60M0-60V60M20-60V60M40-60V60M-60-40H60M-60-20H60M-60 0H60M-60 20H60M-60 40H60" stroke="#fff" opacity=".5"/><g transform="rotate(${r})"><path d="M-100 0H100" stroke="${COL[f]}" stroke-width="16"/><path d="M-100 9H14" stroke="#003528" stroke-width="40"/><path d="M-60 0h30" stroke="#12152f" stroke-width="30"/><g transform="translate(4 0)">${cab(f)}</g><g transform="translate(-91 0)">${car(f)}</g></g></svg>`};
+develop();
+$('#cam').onclick=()=>{develop();const p=$('#print');p.classList.remove('go');void p.offsetWidth;p.classList.add('go')};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('rishith.chintala@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above to copy'}setTimeout(()=>b.textContent='Copy email',2500)};
+
+/* ---- Lines: measured in mat squares so they land on the grid ---- */
+const mat=$('#mat'),net=$('#net'),under=$('#under'),root=document.documentElement,cars=$('#cars');
+let G,X0,C,main,services=[],anchors=[],HEAD=20,started=false;
+// points are [x, y, bend radius]
+const line=pts=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const [a,p,b]=[pts[i-1],pts[i],pts[i+1]],u=q=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[0]-p[0])/l,(q[1]-p[1])/l,l]},A=u(a),B=u(b),cos=A[0]*B[0]+A[1]*B[1],ang=Math.acos(Math.max(-1,Math.min(1,cos)));if(ang>3.13)continue;
+ const cut=p[2]/Math.tan(ang/2),sweep=A[0]*B[1]-A[1]*B[0]<0?1:0;d+=`L${p[0]+A[0]*cut} ${p[1]+A[1]*cut}A${p[2]} ${p[2]} 0 0 ${sweep} ${p[0]+B[0]*cut} ${p[1]+B[1]*cut}`}const z=pts.at(-1);return d+`L${z[0]} ${z[1]}`};
+const sample=d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength(),n=Math.ceil(L/6),a=[];for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);a.push([q.x,q.y])}
+ return{d,L,at(s){const f=Math.max(0,Math.min(n-1e-6,s/L*n)),i=f|0,k=f-i;return[a[i][0]+(a[i+1][0]-a[i][0])*k,a[i][1]+(a[i+1][1]-a[i][1])*k]},near(x,y){let b=1e9,j=0;a.forEach((q,i)=>{const e=Math.hypot(q[0]-x,q[1]-y);if(e<b){b=e;j=i}});return j/n*L}}};
+
+/* A train is five short cars on a flexible spine. The spine and shadow bend with the track. */
+const NS='http://www.w3.org/2000/svg';
+const makeTrain=(f,k)=>{const spine=['shade','skin','bellows'].map(c=>{const p=document.createElementNS(NS,'path');p.setAttribute('class',c);under.append(p);return p});
+ spine[0].style.strokeWidth=38*k;spine[1].style.strokeWidth=spine[2].style.strokeWidth=33*k;spine[2].style.strokeDasharray=`${1.7*k} ${1.9*k}`;
+ let off=LEN/2*k;const list=SIZES.map((z,i)=>{const len=z*k,e=document.createElement('div');e.className='car';e.innerHTML=`<svg width="1" height="1"><g transform="scale(${i===4?-k:k} ${k})">${z===CAB?cab(f):car(f)}</g></svg>`;cars.append(e);const c={e,len,mid:off-len/2};off-=len+GAP*k;return c});
+ let shown=true;const show=v=>{if(v!==shown){shown=v;list.forEach(c=>c.e.style.display=v?'':'none');spine.forEach(p=>p.style.display=v?'':'none')}};
+ return{put(path,s){const half=LEN*k/2,[,my]=path.at(s),top=scrollY-half-120,bot=scrollY+innerHeight+half+120;if(my<top||my>bot)return show(false);show(true);
+  const run=(a,b,dx,dy)=>{let d='';const n=Math.ceil((b-a)/8);for(let i=0;i<=n;i++){const q=path.at(a+(b-a)*i/n);d+=(i?'L':'M')+(q[0]+dx).toFixed(1)+' '+(q[1]+dy).toFixed(1)}return d};
+  spine[0].setAttribute('d',run(s-half+20*k,s+half-20*k,7*k,10*k));{const d=run(s-half+60*k,s+half-60*k,0,0);spine[1].setAttribute('d',d);spine[2].setAttribute('d',d)}
+  for(const c of list){const m=s+c.mid,[x1,y1]=path.at(m-c.len*.36),[x2,y2]=path.at(m+c.len*.36);c.e.style.transform=`translate(${(x1+x2)/2}px,${(y1+y2)/2}px) rotate(${Math.atan2(y2-y1,x2-x1)}rad)`}}}};
+
+/* ---- Timetable: each line runs a train every HEAD seconds, set by the clock. Trains speed up, slow down and dwell at each stop. ---- */
+const timetable=(L,stops,V)=>{const acc=V*.55,DW=2.6,legs=[];let t=0,s=0;
+ const leg=(to,go,halt)=>{const D=to-s,da=V*V/2/acc,ramps=(go?1:0)+(halt?1:0);let v=V;if(D<da*ramps)v=Math.sqrt(2*acc*D/ramps);const t1=go?v/acc:0,t3=halt?v/acc:0,mid=(D-(v*v/2/acc)*ramps)/v;legs.push({t,s,v,t1,t2:mid,t3,go,D,acc,end:t+t1+mid+t3});t+=t1+mid+t3;s=to};
+ const arrive=[];stops.forEach((p,i)=>{leg(p,i>0,true);arrive.push(t);t+=DW});leg(L,true,false);
+ return{T:t,arrive,DW,at(q){let l=legs[0];for(const x of legs)if(x.t<=q)l=x;let u=q-l.t;if(q>=l.end)return l.s+l.D;let d=0;if(u<l.t1)return l.s+l.acc*u*u/2;d=l.t1?l.v*l.t1/2:0;u-=l.t1;if(u<l.t2)return l.s+d+l.v*u;d+=l.v*l.t2;u-=l.t2;return l.s+d+l.v*u-l.acc*u*u/2}}};
+const service=(f,path,down,stops,cross,k,V)=>{const pos=s=>down?s:path.L-s,tt=timetable(path.L,stops.map(pos).sort((a,b)=>a-b),V),clear=LEN*k/2+22*k,x=pos(cross);
+ let a=0,b=0;for(let q=0;q<tt.T;q+=.05){const s=tt.at(q);if(s<x-clear)a=q;if(s<x+clear)b=q}
+ let n=1,fleet=[];
+ return{f,tt,fill(){n=Math.ceil(tt.T/HEAD);fleet=Array.from({length:n},()=>makeTrain(f,k))},mid:(a+b)/2,busy:b-a,arr:tt.arrive[stops.map(pos).sort((a,b)=>a-b).indexOf(x)],shift:0,run(now){fleet.forEach((t,i)=>{const q=(((now+this.shift+i*HEAD)%(n*HEAD))+n*HEAD)%(n*HEAD);t.put(path,pos(tt.at(Math.min(q,tt.T))))})},
+  due(now){return(((this.arr-now-this.shift)%HEAD)+HEAD)%HEAD}}};
+
+function layout(){
+ const W=root.clientWidth,big=W>=1160,mid=W>=600,vh=innerHeight;
+ G=big?(W>1500?56:48):W>=900?40:mid?36:24;C=Math.floor((W-(big?96:mid?64:34))/G);X0=(W-C*G)/2;
+ root.style.setProperty('--g',G+'px');root.style.setProperty('--x0',X0+'px');
+ const hero=$('#top'),secs=$$('.stop');[hero,...secs].forEach(e=>e.style.height='');
+ // The sign fills the space between the ruler, the gold line and the red line, then its text grows until it is full.
+ const sign=hero.querySelector('.name'),scale=u=>{sign.style.setProperty('--u',u+'px');return sign.offsetHeight};sign.style.height='';let rows=0;
+ root.style.setProperty('--sign',(C-14)*G+'px');
+ if(big){rows=Math.max(10,Math.min(20,Math.floor((vh-59)/G)-6));while(scale(.96)>rows*G)rows++;let u=.96;while(u<2.4&&scale(u+.02)<=rows*G)u+=.02;scale(u);sign.style.height=rows*G+'px'}
+ else scale(Math.max(mid?1:.95,Math.min(1.6,sign.offsetWidth/500)));
+ const top0=mat.getBoundingClientRect().top,nameRows=Math.ceil((sign.getBoundingClientRect().bottom-top0)/G);
+ const P=(x,y,r=0)=>[X0+x*G,y*G,r*G];
+ // Lanes, left to right. The order never changes, so the lines never tangle.
+ const lane=big?{left:{red:1,blue:2,gold:3},right:{red:C-3,blue:C-2,gold:C-1}}:(()=>{const p=(mid?[24,54,84]:[12,31,50]).map(v=>(v-X0)/G),o={gold:p[0],blue:p[1],red:p[2]};return{left:o,right:o}})();
+ let R,cx,cy,pts,T;
+ if(big){R=rows+6;cx=C-7;cy=5;const dx=C-12;
+  pts={red:[P(-14,R-3),P(C-3,R-3,3)],blue:[P(cx,-12),P(cx,R-7,3),P(C-2,R-2,3)],gold:[P(dx,-12),P(dx,2,3),P(dx+3,5,3),P(C-4,5,3),P(C-1,8,3)]}}
+ else{T=nameRows+1;R=T+11;cx=Math.round(C*.56);cy=T+4;const l=lane.left;
+  pts={red:[P(C+16,T+10),P(l.red,T+10,2.5)],blue:[P(-16,T+1),P(cx,T+1,2.2),P(cx,T+8,2.2),P(l.blue,T+8,2.5)],gold:[P(C+16,T+4),P(l.gold,T+4,2.8)]}}
+ hero.style.height=R*G+'px';secs.forEach(e=>e.style.height=Math.ceil(e.offsetHeight/G)*G+'px');
+ const side=e=>big&&e.classList.contains('left')?'left':'right';let cur='right';const cross=[];
+ secs.forEach(e=>{const to=side(e);if(big&&to!==cur){const y=e.offsetTop/G+3,west=to==='left';
+  ['red','blue','gold'].forEach((f,i)=>{const o=i-1,a=lane[cur][f],b=lane[to][f],r1=west?2+i:4-i,r2=west?4-i:2+i,row=y+(west?o:-o);pts[f].push(P(a,row,r1),P(b,row,r2))});
+  cross.push([e,P(lane[cur].red,y-4)]);cur=to}});
+ const H=mat.offsetHeight;for(const f in pts)pts[f].push(P(lane[cur][f],H/G+14));
+ const path=Object.fromEntries(Object.keys(pts).map(f=>[f,sample(line(pts[f]))]));
+ // draw the mat's rulers
+ const t=[],rul=[],n=Math.round(H/G),len=i=>i%8===0?.62:i%4===0?.45:i%2===0?.32:.2;
+ for(let i=0;i<=(n-2)*4;i++){const y=G+i*G/4,l=len(i)*Math.min(X0*.9,G);rul.push(`M${X0} ${y}h${-l}M${X0+C*G} ${y}h${l}`)}
+ for(let i=0;i<=C*4;i++){const x=X0+i*G/4,l=len(i)*G;rul.push(`M${x} ${G}v${-l}M${x} ${H-G}v${l}`)}
+ let nums='';for(let i=2;i<n-1;i+=2){const y=G+i*G;if(y>H-G*1.5)break;nums+=(big?`<text x="${X0+5}" y="${y-5}">${i/2}</text>`:'')+`<text transform="translate(${X0+C*G-5} ${y+5}) rotate(180)">${i}</text>`}
+ for(let i=2;i<C;i+=2)nums+=`<text x="${X0+i*G-5}" y="${H-G-6}" text-anchor="end">${i/2}</text>`;
+ t.push(`<path d="${rul.join('')}" stroke="#fff" stroke-width="1.2" opacity=".85"/><g class="num" aria-hidden="true">${nums}</g>`);
+ secs.forEach(e=>{if(e.id==='diary'||e.id==='contact')return;const y=e.offsetTop,h=e.offsetHeight,x=X0+C*.47*G,w=Math.min(h/1.732,C*.38*G);t.push(`<path d="M${x} ${y+w*1.732}L${x+w} ${y}" stroke="#fff" stroke-width="1.5"/>`);if(big)t.push(`<text class="deg" aria-hidden="true" text-anchor="middle" x="${x+w-G*.866}" y="${y+G*1.5+5}">60°</text>`)});
+ // the three lines
+ const lw=big?16:mid?12:8;
+ ['red','blue','gold'].forEach(f=>t.push(`<path d="${path[f].d}" fill="none" stroke="#006a50" stroke-width="${lw+(mid?10:5)}"/><path d="${path[f].d}" fill="none" stroke="${COL[f]}" stroke-width="${lw}"/>`));
+ const ring=([x,y],f)=>`<circle cx="${x}" cy="${y}" r="${lw*.72}" fill="#12152f" stroke="${COL[f]}" stroke-width="${lw*.36}"/>`;
+ const hub=P(cx,cy),go={Branding:'team-9477','3D modeling':'team-9477','3D models':'team-9477',Studio:'getty',Product:'getty',Marketing:'about'};
+ const link=(txt,h)=>`<a href="#${go[txt]}">${h}</a>`;
+ const name=([x,y],txt,s,dy=0,big2)=>link(txt,`<text x="${x+s*(lw+(mid?10:6))}" y="${y+6+dy}" text-anchor="${s>0?'start':'end'}"${big2?` style="font-weight:800;font-size:${mid?22:17}px"`:''}>${txt}</text>`);
+ const stopAt=big?{gold:[P(C-10.5,3.5),P(C-1,10)],blue:[P(cx,2.5),P(C-5,R-5)]}:{gold:[P(C-2.5,cy),P(3.6,cy)],blue:[P(3.6,T+1),P(cx,T+6.2)]};
+  if(big)t.push(name([stopAt.gold[0][0]+G*.3,stopAt.gold[0][1]-G*.2],'Branding',1,-6),name(stopAt.gold[1],'3D modeling',-1),name(stopAt.blue[0],'Studio',1),name([stopAt.blue[1][0]-G*.45,stopAt.blue[1][1]+G*.25],'Product',-1),name(hub,'Marketing',1,G*.98,1));
+ else{const u=(p,s)=>link(s,`<text x="${p[0]}" y="${p[1]+(mid?34:25)}" text-anchor="middle">${s}</text>`);t.push(u(stopAt.gold[0],'Branding'),u(stopAt.gold[1],'3D models'),u(stopAt.blue[0],'Studio'),name(stopAt.blue[1],'Product',1),name(hub,'Marketing',1,-G*.95,1))}
+ for(const f in stopAt)stopAt[f].forEach(p=>t.push(ring(p,f)));
+ t.push(`<circle cx="${hub[0]}" cy="${hub[1]}" r="${lw*1.05}" fill="#fff" stroke="#12152f" stroke-width="${lw*.42}"/>`);
+ const tag=([x,y],f,txt,s)=>`<text x="${x}" y="${y+5}" text-anchor="${s>0?'start':'end'}" class="ln">${txt}</text>`;
+ if(big)t.push(tag(P(C-11.35,1.4),'gold','Design line',1),tag(P(cx+.45,1.5),'blue','Photography line',1),tag(P(1,R-2.2),'red','Portfolio line',1));
+ // transfer stops, one per section, shared by all three lines
+ const heads=secs.map(e=>{const h=e.querySelector('h2');return{l:lane[side(e)],y:(e.offsetTop+h.offsetTop+Math.min(h.offsetHeight,G*2)/2)/G}});
+ heads.forEach(({l,y})=>{const q=['red','blue','gold'].map(f=>P(l[f],y)),xs=q.map(p=>p[0]);q.forEach((p,i)=>t.push(ring(p,['red','blue','gold'][i])));t.push(`<path d="M${Math.min(...xs)} ${q[0][1]}H${Math.max(...xs)}" stroke="#12152f" stroke-width="${lw*.42}"/>`)});
+ net.innerHTML=t.join('');
+ net.querySelectorAll('a').forEach(a=>{const b=a.firstChild.getBBox(),q=document.createElementNS(NS,'rect'),h=Math.max(b.height,mid?40:30);q.setAttribute('x',b.x-6);q.setAttribute('width',b.width+12);q.setAttribute('y',b.y+b.height/2-h/2);q.setAttribute('height',h);a.prepend(q)});
+ // trains
+ cars.innerHTML='';under.innerHTML='';const k=big?.86:mid?.6:.4,V=big?135:mid?105:80;
+ services=['gold','blue'].map(f=>service(f,path[f],f==='gold',[...stopAt[f].map(p=>path[f].near(...p)),path[f].near(...hub),...heads.map(h=>path[f].near(...P(h.l[f],h.y)))],path[f].near(...hub),k,V));
+ // the gap between trains is wide enough that one line always clears the crossing before the other arrives
+ HEAD=Math.ceil(services[0].busy+services[1].busy+1);services.forEach(s=>s.fill());
+ services[1].shift=services[1].mid-services[0].mid-HEAD/2; // the two lines take turns at the crossing
+ const M=path.red,tr=makeTrain('red',k);main={path:M,tr,s:main?.s};
+ const s0=big?M.near(...P(6,R-3)):M.near(...P(C-(mid?6:4),T+10));
+ // Each tab scrolls its section to a set spot, and at that exact scroll the red train is centred on the section's station.
+ anchors=[[0,s0]];const NAV=59,half=LEN*k/2,end=NAV+H-vh,add=(y,s)=>anchors.push([Math.max(y,anchors.at(-1)[0]+1),s]);
+ secs.forEach((e,i)=>{const {l,y}=heads[i],inside=y*G-e.offsetTop,drop=Math.max(70+inside,NAV+half+22),land=Math.min(NAV+y*G-drop,end);
+  e.style.scrollMarginTop=drop-inside+'px';const x=cross.find(c=>c[0]===e);if(x)add(land-420,M.near(...x[1]));add(land,M.near(...P(l.red,y)))});
+ if(end>anchors.at(-1)[0]+1)add(end,anchors.at(-1)[1]+(end-anchors.at(-1)[0]));
+ if(!started)main.s=still.matches?goal():goal()+(big?-W*.6:-W*.7);started=true;
+ tr.put(M,main.s);services.forEach(s=>s.run(Date.now()/1000));
+}
+const goal=()=>{const c=scrollY;let i=1;while(i<anchors.length-1&&anchors[i][0]<c)i++;const [a,b]=[anchors[i-1],anchors[i]],f=Math.max(0,Math.min(1,(c-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*f};
+let then=0,tick=-1;
+const frame=now=>{const dt=Math.min(.05,(now-then)/1000);then=now;const clock=Date.now()/1000;
+ const g=goal();main.s=still.matches?g:main.s+(g-main.s)*(1-Math.exp(-dt*3.6));main.tr.put(main.path,main.s);
+ services.forEach(s=>s.run(still.matches?services[0].mid+4:clock));
+ if((clock|0)!==tick){tick=clock|0;services.forEach(s=>{const d=s.due(clock);$('#due-'+s.f).textContent=d>HEAD-s.tt.DW?'Boarding':d<2?'Arriving':Math.round(d)+' sec';if(still.matches)$('#due-'+s.f).textContent='Paused'})}
+ requestAnimationFrame(frame)};
+
+/* ---- Menu follows the current stop ---- */
+const links=$$('nav div a'),mark=()=>{const y=innerHeight*.45;let on=null;$$('.stop').forEach(e=>{if(e.getBoundingClientRect().top<y)on=e.id});if(innerHeight+scrollY>=root.scrollHeight-40)on='contact';links.forEach(a=>{const is=a.hash==='#'+on;if(is===a.hasAttribute('aria-current'))return;if(is){a.setAttribute('aria-current','true');const b=a.parentNode;b.scrollTo({left:a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2,behavior:still.matches?'auto':'smooth'})}else a.removeAttribute('aria-current')})};
+addEventListener('scroll',mark,{passive:true});
+const toHash=()=>{const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(e&&e.id!=='top')e.scrollIntoView({behavior:'instant'})};
+layout();toHash();mark();requestAnimationFrame(t=>{then=t;frame(t)});
+let w=innerWidth,tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(innerWidth!==w||innerWidth>899){w=innerWidth;layout()}},120)});
+document.fonts?.ready.then(()=>{const moved=scrollY;layout();if(moved)toHash()});
+}</script></body></html>
