@@ -170,7 +170,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;background:var(--navy);color:#fff;padding:clamp(22px,3vw,44px)}
 .kit h3{margin-bottom:8px}
 
-.end{padding-bottom:calc(var(--g)*6.5)}
+.end{padding-bottom:calc(var(--g)*2)}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:start}
 .tk{filter:drop-shadow(5px 0 0 var(--deep))}
 .ticket{color:var(--ink);display:grid;--st:54px;--sp:24px;grid-template-columns:minmax(0,1fr) var(--st);background:#fff;-webkit-mask:radial-gradient(circle 15px at calc(100% - var(--st) - var(--sp)) 0,#0000 98%,#000);mask:radial-gradient(circle 15px at calc(100% - var(--st) - var(--sp)) 0,#0000 98%,#000)}
@@ -220,14 +220,14 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .about{display:flex;flex-direction:column}.about .kit{flex:1}
 .case{display:flex;flex-direction:column;padding:0 calc(var(--g)*.5) calc(var(--g)*.5)}.case figcaption{min-height:calc(var(--g)*1.5 - 6px);align-items:center;padding:8px 0}.case>div{flex:1;gap:calc(var(--g)*.5);grid-auto-rows:1fr}.case .shot{align-self:stretch;justify-self:stretch}
 .consist{--h:calc(var(--g)*8);padding-block:calc(var(--g) - 3px)}
-.contacts{margin-top:0;gap:calc(var(--g)*.5);align-content:start}.contact{min-height:calc(var(--g)*2);padding-block:8px}.contacts .nextstop{margin:calc(var(--g)*.5) 0 0}
+.contacts{margin-top:0;gap:calc(var(--g)*.5);align-content:start}.contact{min-height:calc(var(--g)*2);padding-block:8px}.contacts .nextstop,.end .contacts .nextstop{margin:calc(var(--g)*.5) 0 0}
 .booth{container-type:inline-size}
 @container (max-width:430px){.out{padding:0 14px}.ticket{--st:36px;--sp:14px}.ticket>div{padding-left:20px}.ticket dl div{grid-template-columns:70px minmax(0,1fr)}.face{margin:0 6px;padding:18px 16px 20px}}
 @media(min-width:1160px){.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.bill{aspect-ratio:7/10}.case{height:calc(var(--g)*12)}
  .team .paper{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.bots{grid-template-columns:1fr 1fr;align-content:stretch;gap:calc(var(--g)*.5)}.bots svg{width:100%}.bots svg:first-child{align-self:start}.bots svg:last-child{align-self:end}}
 @container (max-width:350px){.ticket dl div{grid-template-columns:1fr;gap:0}}
 @media(max-width:899px){.last{gap:calc(var(--g)*.5)}.contacts{display:contents}.contacts .nextstop{order:3}.booth{margin-top:calc(var(--g)*.5)}}
-@media(max-width:599px){.turn{display:grid;grid-template-columns:1fr 1fr}#step{grid-column:1/-1}.nextstop{height:calc(var(--g)*3)}.consist{--h:calc(var(--g)*9)}.contact{min-height:calc(var(--g)*3)}.case figcaption{min-height:calc(var(--g)*2.5)}.awards,.wall{gap:var(--g)}}
+@media(max-width:599px){.turn{display:grid;grid-template-columns:1fr 1fr}#step{grid-column:1/-1}.nextstop{height:calc(var(--g)*3)}.consist{--h:calc(var(--g)*9)}.contact{min-height:calc(var(--g)*3)}.case figcaption{min-height:calc(var(--g)*2.5)}.awards,.wall{gap:var(--g)}.keys .btn{font-size:15px;white-space:nowrap}}
 
 /* ---- motion: everything that reacts eases in and out the same way ---- */
 .btn,.contact,.nextstop,.x,.enter span,nav div a,#board a,#net .hit,.bill,.shot{transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.3,.7,.3,1)}
@@ -448,7 +448,11 @@ function layout(){
   const arc=q=>{d+=`M${ox-q} ${oy}A${q} ${q} 0 0 1 ${ox} ${oy-q}`};arc(R);arc(w*.5);arc(w);
   for(let a=0;a<=90;a+=1){const l=a%10?a%5?.14:.24:.36,[x1,y1]=pt(a,w),[x2,y2]=pt(a,w-l*G);d+=`M${x1} ${y1}L${x2} ${y2}`}
   t.push(`<path d="${d}" fill="none" stroke="#fff" stroke-width="${mid?2:1.5}"/>`);
-  for(let a=mid?10:20;a<90;a+=mid?10:20){const [x,y]=pt(a,R);t.push(`<text class="deg" aria-hidden="true" text-anchor="middle" x="${x}" y="${y+5}">${a}°</text>`)}}
+  // each angle is written on its own line, at the first spot that no block or track covers
+  const m0=mat.getBoundingClientRect(),solid=$$('.stop>h2,.due,.lead,.sub>h3,.contact,.booth,.nextstop,.about,.awards,.team,.wall,.turn').map(e=>{const q=e.getBoundingClientRect();return[q.left-m0.left-19,q.top-m0.top-20,q.right-m0.left+19,q.bottom-m0.top+20]}),rail=[];
+  for(const f in path)for(let q=0;q<path[f].L;q+=16)rail.push(path[f].at(q));
+  const clear=(x,y)=>x>X0+30&&x<ox-14&&y>G*2&&!solid.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!rail.some(q=>Math.abs(q[0]-x)<34&&Math.abs(q[1]-y)<28);
+  for(let a=mid?10:20;a<90;a+=mid?10:20)for(let q=G*2;q<h;q+=G/4){const [x,y]=pt(a,q);if(x<X0)break;if(q>=R*.98&&clear(x,y)){t.push(`<text class="deg" aria-hidden="true" text-anchor="middle" x="${x}" y="${y+5}">${a}°</text>`);break}}}
  // the three lines
  const lw=big?16:mid?12:8;
  ['red','blue','gold'].forEach(f=>t.push(`<path d="${path[f].d}" fill="none" stroke="#006a50" stroke-width="${lw+(mid?10:5)}"/><path d="${path[f].d}" fill="none" stroke="${COL[f]}" stroke-width="${lw}"/>`));
