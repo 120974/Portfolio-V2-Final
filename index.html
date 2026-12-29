@@ -499,7 +499,7 @@ function layout(){
  anchors=[[0,s0]];const NAV=59,half=LEN*k/2,end=NAV+H-vh,add=(y,s)=>anchors.push([Math.max(y,anchors.at(-1)[0]+1),s]);
  heads.forEach(({e,l,y,top})=>{const inside=y*G-top,drop=Math.max(70+inside,NAV+half+22),land=Math.min(NAV+y*G-drop,end);
   e.style.scrollMarginTop=drop-inside+'px';const x=cross.find(c=>c[0]===e);if(x)add(land-420,M.near(...x[1]));add(land,M.near(...P(l.red,y)))});
- if(end>anchors.at(-1)[0]+1)add(end,anchors.at(-1)[1]+(end-anchors.at(-1)[0]));
+ // the last anchor is the last station, so the red train ends its trip there however far you scroll
  if(!started)main.s=still.matches?goal():goal()+(big?-W*.6:-W*.7);started=true;
  tr.put(M,main.s);services.forEach(s=>s.run(Date.now()/1000));
 }
