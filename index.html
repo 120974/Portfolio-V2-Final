@@ -173,8 +173,8 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .end{padding-bottom:calc(var(--g)*6.5)}
 .last{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:start}
 .tk{filter:drop-shadow(5px 0 0 var(--deep))}
-.ticket{color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 54px;background:#fff;-webkit-mask:radial-gradient(circle 15px at calc(100% - 78px) 0,#0000 98%,#000);mask:radial-gradient(circle 15px at calc(100% - 78px) 0,#0000 98%,#000)}
-.ticket>div{padding:24px 18px 24px 28px;margin-right:24px;border-right:2px dashed #12152f55}.ticket>svg{width:100%;height:100%}
+.ticket{color:var(--ink);display:grid;--st:54px;--sp:24px;grid-template-columns:minmax(0,1fr) var(--st);background:#fff;-webkit-mask:radial-gradient(circle 15px at calc(100% - var(--st) - var(--sp)) 0,#0000 98%,#000);mask:radial-gradient(circle 15px at calc(100% - var(--st) - var(--sp)) 0,#0000 98%,#000)}
+.ticket>div{padding:24px 12px 24px 28px;margin-right:var(--sp);border-right:2px dashed #12152f55}.ticket>svg{width:100%;height:100%}
 .ticket b{font-size:26px;font-weight:800;letter-spacing:-.02em}.ticket dl{margin-top:10px}.ticket dl div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;padding:5px 0;align-items:baseline}.ticket dt{font-size:15px}.ticket dd{font-weight:700;line-height:1.25}
 .contacts{display:grid;gap:14px;margin-top:10px}
 .contact{display:flex;align-items:center;gap:18px;padding:15px 22px;border-radius:6px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:7px 8px 0 var(--deep);line-height:1.3}.contact svg{flex:none;width:30px;height:30px}.contact b{display:block;font-size:20px;font-weight:700}.contact small{display:block;font-size:17px;overflow-wrap:anywhere}
@@ -202,7 +202,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
  .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.case>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.case .shot:first-child,.case:nth-child(even) .shot:first-child{grid-area:auto/1/auto/3;aspect-ratio:3/2}.shot{font-size:16px}.shot small{font-size:14px}
  .wall{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bill{border-width:9px;outline-offset:-9px;font-size:17px;box-shadow:6px 7px 0 var(--deep)}.wall .bill:first-child{grid-column:1/-1}
  
- .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.ticket>div{padding:20px 10px 20px 18px}.ticket dl div{grid-template-columns:1fr;gap:0}.ticket{grid-template-columns:minmax(0,1fr) 42px}.out{padding:0 14px}.face{margin:0 6px;padding:18px 16px 20px}.contact{padding:13px 16px;gap:14px}.contact small{font-size:16px}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
+ .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.out{padding:0 14px}.face{margin:0 6px;padding:18px 16px 20px}.contact{padding:13px 16px;gap:14px}.contact small{font-size:16px}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
  #net text{font-size:15px;stroke-width:7px}#net .num text{font-size:10px}#net .deg{font-size:13px}
  .hero{padding-inline:calc(var(--x0) + 4px)}.name{box-shadow:7px 8px 0 var(--deep)}#board small{display:none}
  #pigon,#posters,#team-9477,#about,#contact{--l:2.1;--r:.2}.due{font-size:15px;padding:6px 11px}
@@ -211,6 +211,30 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
  .jobs li{grid-template-columns:28px minmax(0,1fr);gap:2px 14px}.jobs span,.jobs p{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){.straps svg,.glass::before{animation:none}.cars{transition:none}html{scroll-behavior:auto}}
+/* ---- spacing: one mat square between blocks, headings two squares tall. layout() rounds the heights so every edge lands on a line ---- */
+.stop>.paper,.getty,.team,.about,.last,.wall,.case,.reel{margin-top:0}
+.stop>.due{margin-bottom:0}.stop>.lead,.sub>.lead{padding-top:0;padding-bottom:0}
+.sub{padding-top:var(--g)}.sub>h3{min-height:calc(var(--g)*2);display:flex;align-items:center;padding-block:0!important}
+.awards,.case+.case,.nextstop{margin-top:var(--g)}.turn{margin-top:calc(var(--g)*.5)}
+.nextstop{height:calc(var(--g)*2);padding-block:0;margin-bottom:var(--g)}
+.about{display:flex;flex-direction:column}.about .kit{flex:1}
+.case{display:flex;flex-direction:column;padding:0 calc(var(--g)*.5) calc(var(--g)*.5)}.case figcaption{min-height:calc(var(--g)*1.5 - 6px);align-items:center;padding:8px 0}.case>div{flex:1;gap:calc(var(--g)*.5);grid-auto-rows:1fr}.case .shot{align-self:stretch;justify-self:stretch}
+.consist{--h:calc(var(--g)*8);padding-block:calc(var(--g) - 3px)}
+.contacts{margin-top:0;gap:calc(var(--g)*.5);align-content:start}.contact{min-height:calc(var(--g)*2);padding-block:8px}.contacts .nextstop{margin:calc(var(--g)*.5) 0 0}
+.booth{container-type:inline-size}
+@container (max-width:430px){.out{padding:0 14px}.ticket{--st:36px;--sp:14px}.ticket>div{padding-left:20px}.ticket dl div{grid-template-columns:70px minmax(0,1fr)}.face{margin:0 6px;padding:18px 16px 20px}}
+@media(min-width:1160px){.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.bill{aspect-ratio:7/10}.case{height:calc(var(--g)*12)}
+ .team .paper{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.bots{grid-template-columns:1fr 1fr;align-content:stretch;gap:calc(var(--g)*.5)}.bots svg{width:100%}.bots svg:first-child{align-self:start}.bots svg:last-child{align-self:end}}
+@container (max-width:350px){.ticket dl div{grid-template-columns:1fr;gap:0}}
+@media(max-width:899px){.last{gap:calc(var(--g)*.5)}.contacts{display:contents}.contacts .nextstop{order:3}.booth{margin-top:calc(var(--g)*.5)}}
+@media(max-width:599px){.turn{display:grid;grid-template-columns:1fr 1fr}#step{grid-column:1/-1}.nextstop{height:calc(var(--g)*3)}.consist{--h:calc(var(--g)*9)}.contact{min-height:calc(var(--g)*3)}.case figcaption{min-height:calc(var(--g)*2.5)}.awards,.wall{gap:var(--g)}}
+
+/* ---- motion: everything that reacts eases in and out the same way ---- */
+.btn,.contact,.nextstop,.x,.enter span,nav div a,#board a,#net .hit,.bill,.shot{transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.3,.7,.3,1)}
+.nextstop svg{transition:translate .3s cubic-bezier(.3,.7,.3,1)}.nextstop:hover svg{translate:0 4px}.nextstop:hover svg[style]{translate:0 -4px}
+.contact:hover,button.bill:hover,button.shot:hover{transform:translateY(-3px)}.contact:active{transform:translate(3px,3px)}
+#big[open]{animation:open .32s cubic-bezier(.2,.8,.2,1)}#big[open]::backdrop{animation:dimin .32s ease}@keyframes open{from{opacity:0;transform:scale(.96)}}@keyframes dimin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#big[open],#big[open]::backdrop{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="fan"><circle r="9" fill="#12152f"/><circle r="7" fill="none" stroke="#4a5594" stroke-width="1.4"/><path d="M0-6V6M-6 0H6M-4.2-4.2 4.2 4.2M4.2-4.2-4.2 4.2" stroke="#4a5594" stroke-width="1.5"/><circle r="2.2" fill="#4a5594"/></g>
@@ -338,7 +362,7 @@ let printing=false;$('.keys').onclick=async e=>{const v=e.target.closest('button
  t.getAnimations().forEach(a=>a.cancel());$('#screen').textContent=`${v} ticket ready`;printing=false};
 
 /* ---- Every section ends with the way to the next one ---- */
-$$('.stop').forEach((e,i,all)=>{const n=all[i+1],a=document.createElement('a');a.className='nextstop';a.href=n?'#'+n.id:'#top';a.innerHTML=`<span><small>${n?'Next stop':'End of the line'}</small><br>${n?$(`nav a[href="#${n.id}"]`).textContent:'Back to the top'}</span><svg viewBox="0 0 16 18" aria-hidden="true"${n?'':' style="rotate:180deg"'}><path d="M8 1v15M1.500 9.500 8 16l6.500-6.500" fill="none" stroke="#ffcf5c" stroke-width="3"/></svg>`;e.append(a)});
+$$('.stop').forEach((e,i,all)=>{const n=all[i+1],a=document.createElement('a');a.className='nextstop';a.href=n?'#'+n.id:'#top';a.innerHTML=`<span><small>${n?'Next stop':'End of the line'}</small><br>${n?$(`nav a[href="#${n.id}"]`).textContent:'Back to the top'}</span><svg viewBox="0 0 16 18" aria-hidden="true"${n?'':' style="rotate:180deg"'}><path d="M8 1v15M1.500 9.500 8 16l6.500-6.500" fill="none" stroke="#ffcf5c" stroke-width="3"/></svg>`;(e.querySelector('.contacts')||e).append(a)});
 
 /* ---- Lines: measured in mat squares so they land on the grid ---- */
 const mat=$('#mat'),net=$('#net'),root=document.documentElement,stage=$('#cars');
@@ -365,7 +389,7 @@ const makeTrain=(f,k)=>{const {svg:under,box:cars}=level[f];const spine=['shade'
 const timetable=(L,stops,V)=>{const acc=V*.55,DW=2.6,legs=[];let t=0,s=0;
  const leg=(to,go,halt)=>{const D=to-s,da=V*V/2/acc,ramps=(go?1:0)+(halt?1:0);let v=V;if(D<da*ramps)v=Math.sqrt(2*acc*D/ramps);const t1=go?v/acc:0,t3=halt?v/acc:0,mid=(D-(v*v/2/acc)*ramps)/v;legs.push({t,s,v,t1,t2:mid,t3,go,D,acc,end:t+t1+mid+t3});t+=t1+mid+t3;s=to};
  const arrive=[];stops.forEach((p,i)=>{leg(p,i>0,true);arrive.push(t);t+=DW});leg(L,true,false);
- return{T:t,arrive,DW,at(q){let l=legs[0];for(const x of legs)if(x.t<=q)l=x;let u=q-l.t;if(q>=l.end)return l.s+l.D;let d=0;if(u<l.t1)return l.s+l.acc*u*u/2;d=l.t1?l.v*l.t1/2:0;u-=l.t1;if(u<l.t2)return l.s+d+l.v*u;d+=l.v*l.t2;u-=l.t2;return l.s+d+l.v*u-l.acc*u*u/2}}};
+ return{T:t,arrive,DW,at(q){let l=legs[0];for(const x of legs)if(x.t<=q)l=x;let u=q-l.t;if(q>=l.end)return l.s+l.D;let d=0;const soft=x=>x*x*x-x*x*x*x/2;if(u<l.t1)return l.s+l.v*l.t1*soft(u/l.t1);d=l.t1?l.v*l.t1/2:0;u-=l.t1;if(u<l.t2)return l.s+d+l.v*u;d+=l.v*l.t2;u-=l.t2;return l.s+d+l.v*l.t3*(u/l.t3-soft(u/l.t3))}}};
 const service=(f,path,down,stops,cross,k,V)=>{const order=stops.map(p=>down?p:path.L-p).sort((a,b)=>a-b);const pos=s=>down?s:path.L-s,tt=timetable(path.L,stops.map(pos).sort((a,b)=>a-b),V),clear=LEN*k/2+22*k,x=pos(cross);
  let a=0,b=0;for(let q=0;q<tt.T;q+=.05){const s=tt.at(q);if(s<x-clear)a=q;if(s<x+clear)b=q}
  let n=1,fleet=[];
@@ -395,6 +419,11 @@ function layout(){
   pts={red:[P(-14,R-3),P(C-2,R-3,3)],blue:[P(cx,-12),P(cx,R-8,3),P(C-1,R-2,3)],gold:[P(C-3,-12),P(C-3,2,3),P(C-6,5,1.6),P(C-9,5,2.4),P(C-11,7,2.4),P(C-11,R,3),P(1,R,3)]}}
  else{T=nameRows+1;R=T+11;cx=Math.round(C*.56);cy=T+4;
   pts={red:[P(C+16,T+10),P(a3,T+10,2.5)],blue:[P(-16,T+1),P(cx,T+1,2.2),P(cx,T+8,2.2),P(a2,T+8,2.5)],gold:[P(-16,T+4),P(far,T+4,2.8)]}}
+ {const up=(e,air=0)=>{const h=e.getBoundingClientRect().height;return Math.ceil((h+air)/G-.02)*G-h};
+  const list=$$('.stop>h2,.sub>h3,.brand,.team,.awards,.about,.case,.wall,.turn,.last');list.forEach(e=>e.style.minHeight='');
+  const airy=$$('.stop>.due,.stop>.lead,.sub>.lead');airy.forEach(e=>e.style.marginBottom='');
+  list.map(e=>[e,up(e)]).forEach(([e,d])=>{if(d>.5)e.style.minHeight=e.getBoundingClientRect().height+d+'px'});
+  airy.map(e=>[e,up(e,e.matches('.due')?14:6)]).forEach(([e,d])=>e.style.marginBottom=d+'px')}
  hero.style.height=R*G+'px';secs.forEach(e=>e.style.height=Math.ceil(e.offsetHeight/G)*G+'px');
  // Between sections: [line, row it leaves on, row it arrives on, sideways nudge that keeps parallel lines evenly spaced]
  const moves=big?{posters:[['gold',1,4,0],['blue',1,4,0]],'team-9477':[['red',1,3,0],['gold',2,4,-.59]],about:[['gold',1,2,-.59],['red',2,3,0],['blue',3,4,.59]],contact:[['blue',1,2,.59],['red',2,3,0],['gold',3,4,-.59]]}
@@ -471,9 +500,10 @@ function layout(){
  tr.put(M,main.s);services.forEach(s=>s.run(Date.now()/1000));
 }
 const goal=()=>{const c=scrollY;let i=1;while(i<anchors.length-1&&anchors[i][0]<c)i++;const [a,b]=[anchors[i-1],anchors[i]],f=Math.max(0,Math.min(1,(c-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*f};
-let then=0;
+let then=0,speed=0; // the red train starts and stops on a spring, so it never jerks
+
 const frame=now=>{const dt=Math.min(.05,(now-then)/1000);then=now;if(hold)return requestAnimationFrame(frame);const clock=Date.now()/1000;
- const g=goal();main.s=still.matches?g:main.s+(g-main.s)*(1-Math.exp(-dt*3.6));main.tr.put(main.path,main.s);
+ const g=goal();if(still.matches)main.s=g;else{const w=7,x=main.s-g,e=Math.exp(-w*dt),q=(speed+w*x)*dt;main.s=g+(x+q)*e;speed=(speed-w*q)*e};main.tr.put(main.path,main.s);
  services.forEach(s=>s.run(still.matches?services[0].mid+4:clock));
  if((clock*4|0)!==tick){tick=clock*4|0;signs.forEach(({s,p,el})=>{const d=s.due(clock,p),n=Math.ceil(d),txt=still.matches?`Every ${HEAD} sec`:d>HEAD-s.tt.DW?'Boarding':d<2.5?'Arriving':n+' sec';if(el.dataset.t!==txt){el.dataset.t=txt;el.textContent=txt;}})}
  requestAnimationFrame(frame)};
