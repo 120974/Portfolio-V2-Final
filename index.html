@@ -87,7 +87,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 .case>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .shot{appearance:none;font:700 20px/1.3 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;background:var(--navy);border:0;padding:8px;aspect-ratio:3/2;display:grid;place-content:center;text-align:center}.shot small{display:block;font-weight:450;font-size:16px}
 .shot:first-child{grid-area:1/1/3/3;aspect-ratio:auto}.case:nth-child(even) .shot:first-child{grid-area:1/2/3/4}
-.shot:has(img){padding:0;display:block;cursor:zoom-in}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot{position:relative;overflow:hidden}.shot:has(img){padding:0;display:block;cursor:zoom-in}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* posters hang in station ad frames */
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:14px}
@@ -149,7 +149,11 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 @keyframes pass{to{transform:translateX(-260px)}}
 .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 28%,#ffffff6b 28% 40%,transparent 40% 46%,#ffffff6b 46% 52%,transparent 52%)}
 .view{left:var(--wx);right:5vw;top:18%;height:42%;border:9px solid #fff;outline:4px solid var(--ink);border-radius:20px;background:var(--navy);color:#fff;display:grid;place-content:center;text-align:center;overflow:hidden;font-weight:700;font-size:clamp(22px,2.6vw,36px);line-height:1.25}
-.view small{display:block;font-weight:450;font-size:18px}.view:has(img){display:block}.view img{width:100%;height:100%;object-fit:contain;display:block}
+.view{display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.view.held{cursor:grabbing}.view small{display:block;font-weight:450;font-size:18px}.view img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.roll{display:flex;height:100%;transition:transform .5s cubic-bezier(.3,.7,.2,1)}.slide{flex:0 0 100%;height:100%;display:grid;place-content:center;padding:0 64px}.slide:has(img){display:block;padding:0}.slide:nth-child(even){background:#2b3270}
+.view button{position:absolute;border:0;padding:0;cursor:pointer;color:var(--ink);background:none}.view .turnL,.view .turnR{top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background-color .22s ease,opacity .22s ease}.view .turnL{left:12px}.view .turnR{right:12px}.turnL svg{transform:scaleX(-1)}.view button svg{width:20px;height:20px}.view .turnL:hover,.view .turnR:hover{background:var(--sun)}.view button:disabled{opacity:0;pointer-events:none}
+.dots{position:absolute;left:50%;bottom:8px;translate:-50% 0;display:flex;background:var(--ink);border-radius:16px;padding:0 6px}.view .dots button{position:static;width:28px;height:32px;display:grid;place-items:center}.dots button::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;transition:background-color .22s ease}.dots button[aria-current]::before{background:var(--sun);border-color:var(--sun)}
+.slim{display:none}
 .pole{top:0;bottom:6%;width:14px;background:linear-gradient(90deg,#fff 0 5px,#aab3c6 5px);left:calc(5vw + var(--door) + 2.5vw - 7px)}
 .led{position:absolute;z-index:2;left:50%;top:0;translate:-50% 0;background:var(--ink);color:var(--sun);font-weight:700;font-size:19px;padding:12px 24px;border-radius:0 0 10px 10px;white-space:nowrap}
 .ctl{position:absolute;z-index:2;left:0;right:0;bottom:max(14px,1.6vh);display:flex;justify-content:center;gap:12px;padding:0 12px}.ctl .btn:disabled{background:#5d6379;color:#fff}
@@ -157,7 +161,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 #zoom{position:absolute;inset:0;transform-origin:0 0}
 #ride .reel{position:absolute;margin:0;transform-origin:0 0;overflow:hidden;pointer-events:none;color:#fff}#ride .enter,#ride .pane>span{display:none}
 .x{position:absolute;z-index:3;right:max(14px,1.6vw);top:14px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;display:grid;place-items:center}.x:hover{background:var(--navy)}.x svg{width:20px;height:20px}
-@media(max-width:799px){#ride{--door:0px;--wx:5vw}.cabin .door,.cabin .jamb{display:none}.pole{left:auto;right:3vw;width:10px;z-index:1;display:none}.view{top:23%;height:37%}.straps svg:nth-child(n+5){display:none}.led{font-size:17px;padding:10px 18px}.ctl{gap:8px}.ctl .btn{padding:0 14px;font-size:16px}.base{background:repeating-linear-gradient(90deg,#aab3c6 0 16px,#23253c 0 50vw)}}
+@media(max-width:799px){#ride{--door:0px;--wx:5vw}.cabin .door,.cabin .jamb{display:none}.pole{left:auto;right:3vw;width:10px;z-index:1;display:none}.view{top:23%;height:37%}.straps svg:nth-child(n+5){display:none}.led{font-size:17px;padding:10px 18px}.ctl{gap:8px}.wide{display:none}.slim{display:inline}.ctl .btn{padding:0 14px;font-size:16px}.base{background:repeating-linear-gradient(90deg,#aab3c6 0 16px,#23253c 0 50vw)}}
 @media(max-height:560px){.view{top:20%;height:40%}.led{padding:6px 16px;font-size:16px}}
 
 /* about */
@@ -214,7 +218,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
  .team,.awards,.kit{grid-template-columns:minmax(0,1fr)}
  .jobs li{grid-template-columns:28px minmax(0,1fr);gap:2px 14px}.jobs span,.jobs p{grid-column:2}
 }
-@media(prefers-reduced-motion:reduce){.straps svg,.glass::before{animation:none}.cars{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.roll{transition:none}.straps svg,.glass::before{animation:none}.cars{transition:none}html{scroll-behavior:auto}}
 /* ---- spacing: one mat square between blocks, headings two squares tall. layout() rounds the heights so every edge lands on a line ---- */
 .stop>.paper,.getty,.team,.about,.last,.wall,.case,.reel{margin-top:0}
 .hero:focus,.stop:focus,.sub:focus{outline:none}.stop>.due{margin-bottom:0}.stop>.lead,.sub>.lead{padding-top:0;padding-bottom:0}
@@ -227,7 +231,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 .contacts{margin-top:0;gap:calc(var(--g)*.5);align-content:start}.contact{min-height:calc(var(--g)*2);padding-block:8px}.contacts .nextstop,.end .contacts .nextstop{margin:calc(var(--g)*.5) 0 0}
 .booth{container-type:inline-size}
 @container (max-width:430px){.out{padding:0 14px}.ticket{--st:36px;--sp:14px}.ticket>div{padding-left:20px}.ticket dl div{grid-template-columns:70px minmax(0,1fr)}.face{margin:0 6px;padding:18px 16px 20px}}
-@media(min-width:1160px){.due{height:calc(var(--g) - 14px);padding-block:0;flex-wrap:nowrap;align-items:center}.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.bill{aspect-ratio:7/10}.case{height:calc(var(--g)*12)}
+@media(min-width:1160px){.due{height:calc(var(--g) - 14px);padding-block:0;flex-wrap:nowrap;align-items:center}.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.bill{aspect-ratio:7/10}.case{height:var(--case,calc(var(--g)*12))}.case>div{min-height:0;grid-auto-rows:minmax(0,1fr)}.case .shot{aspect-ratio:auto}
  .team .paper{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.bots{grid-template-columns:1fr 1fr;align-content:stretch;gap:calc(var(--g)*.5)}.bots svg{width:100%}.bots svg:first-child{align-self:start}.bots svg:last-child{align-self:end}}
 @container (max-width:350px){.ticket dl div{grid-template-columns:1fr;gap:0}}
 @media(max-width:899px){.last{gap:calc(var(--g)*.5)}.contacts{display:contents}.contacts .nextstop{order:3}.booth{margin-top:calc(var(--g)*.5)}}
@@ -291,7 +295,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 <div class="keys"><button type="button" class="btn y" data-v="Spring 2027">Spring 2027</button><button type="button" class="btn y" data-v="Summer 2027">Summer 2027</button></div>
 <svg viewBox="0 0 300 74" aria-hidden="true"><rect x="0" y="6" width="112" height="62" rx="6" fill="#12152f"/><path d="M16 26h80" stroke="#4a5594" stroke-width="7"/><path d="M34 44h44l-22 16z" fill="#ffcf5c"/><circle cx="160" cy="37" r="29" fill="#12152f"/><path d="M160 21v32" stroke="#cbd8ec" stroke-width="6" stroke-linecap="round"/><rect x="208" y="6" width="92" height="62" rx="6" fill="#12152f"/><g fill="#cbd8ec"><circle cx="228" cy="22" r="5"/><circle cx="254" cy="22" r="5"/><circle cx="280" cy="22" r="5"/><circle cx="228" cy="37" r="5"/><circle cx="254" cy="37" r="5"/><circle cx="280" cy="37" r="5"/><circle cx="228" cy="52" r="5"/><circle cx="254" cy="52" r="5"/><circle cx="280" cy="52" r="5"/></g></svg></div></div></div></section>
 </main>
-<dialog id="ride" aria-label="Inside the photo train"><div class="dim"></div><div id="zoom"><div class="cars" id="aisle"></div></div><div class="led" id="led" aria-live="polite"></div><button class="x" type="button" id="shut" aria-label="Back to the map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 18 18M18 2 2 18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></button><div class="ctl"><button class="btn" type="button" id="back">Previous</button><button class="btn y" type="button" id="off">Back to the map</button><button class="btn" type="button" id="ahead">Next</button></div></dialog>
+<dialog id="ride" aria-label="Inside the photo train"><div class="dim"></div><div id="zoom"><div class="cars" id="aisle"></div></div><div class="led" id="led" aria-live="polite"></div><button class="x" type="button" id="shut" aria-label="Back to the map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 18 18M18 2 2 18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></button><div class="ctl"><button class="btn" type="button" id="back">Previous car</button><button class="btn y" type="button" id="off"><span class="wide">Back to the map</span><span class="slim">Map</span></button><button class="btn" type="button" id="ahead">Next car</button></div></dialog>
 <dialog id="big" aria-label="Photo or poster, enlarged"></dialog>
 <script>{
 /* ---- Photos: put an image path or data URI in src and the dashed outline becomes the picture ---- */
@@ -299,7 +303,12 @@ const events=[ // one display per event: the first photo is the big one, and you
  {name:'Event one',when:'Name and date on their way',photos:[{src:'',label:'Main photo'},{src:'',label:'Photo two'},{src:'',label:'Photo three'}]},
  {name:'Event two',when:'Name and date on their way',photos:[{src:'',label:'Main photo'},{src:'',label:'Photo two'},{src:'',label:'Photo three'}]}];
 const posters=[{src:'',label:'Poster one'},{src:'',label:'Poster two'},{src:'',label:'Poster three'}];
-const personal=[{src:'',label:'Atlanta'},{src:'',label:'Kendo'},{src:'',label:'Travel'},{src:'',label:'Friends'},{src:'',label:'Around campus'}];
+const personal=[ // one train car per topic. The window inside shows every photo of that car, and you can add as many as you like
+ {label:'Atlanta',photos:[{src:''},{src:''},{src:''}]},
+ {label:'Kendo',photos:[{src:''},{src:''},{src:''}]},
+ {label:'Travel',photos:[{src:''},{src:''},{src:''}]},
+ {label:'Friends',photos:[{src:''},{src:''},{src:''}]},
+ {label:'Around campus',photos:[{src:''},{src:''},{src:''}]}];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pic=p=>p.src?`<img src="${p.src}" alt="${p.label}">`:`<span>${p.label}<small>Photo on its way</small></span>`;
@@ -324,7 +333,7 @@ const cab=f=>{const [b,t,n,r]=LIV[f];return`<path fill="${b}" d="M-42-20H12C34-2
 /* ---- The big photo train, same shape as the small red one: cab, cars, cab ---- */
 const nose=`<svg viewBox="0 0 250 200" aria-hidden="true"><path fill="#fff" d="M250 0H130C50 0 0 50 0 100s50 100 130 100h120z"/><path fill="#cbd8ec" d="M250 16H134C70 16 32 58 32 100s38 84 102 84h116z"/><path fill="#1d2250" d="M250 26h-84l-22 18v112l22 18h84z"/><path fill="#1d2250" d="M126 42Q66 52 50 72v56q16 20 76 30-16-58 0-116z"/><path fill="#6b77b5" d="M100 47 74 57l14 88 22 9q-14-54-10-107z"/><path fill="#e8283c" d="M42 74Q14 82 9 100q5 18 33 26-10-26 0-52z"/><path fill="#1d2250" d="M92 20 38 52l6 6 56-28zM92 180 38 148l6-6 56 28z"/><use href="#fan" transform="translate(196 100) scale(3.1)"/><path fill="#4a5594" d="M232 60h6v80h-6zM242 60h6v80h-6z"/></svg>`;
 const gear=`<svg viewBox="0 0 70 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><use href="#fan" transform="translate(36 58) scale(2.4)"/><use href="#fan" transform="translate(36 142) scale(2.4)"/><path fill="#4a5594" d="M12 18h48v6H12zM12 176h48v6H12zM16 96h40v8H16z"/></svg>`;
-$('#consist').innerHTML=`<div class="unit">${nose}</div>`+personal.map((p,i)=>`<div class="unit coach">${gear}${gear}<div class="pane">${pic(p)}</div><button type="button" class="enter" data-i="${i}" aria-label="Step inside the ${p.label} car"><span>Step inside</span></button></div>`).join('')+`<div class="unit tail">${nose}</div>`;
+$('#consist').innerHTML=`<div class="unit">${nose}</div>`+personal.map((p,i)=>`<div class="unit coach">${gear}${gear}<div class="pane">${pic({label:p.label,src:p.photos[0].src})}</div><button type="button" class="enter" data-i="${i}" aria-label="Step inside the ${p.label} car"><span>Step inside</span></button></div>`).join('')+`<div class="unit tail">${nose}</div>`;
 const reel=$('#reel'),still=matchMedia('(prefers-reduced-motion:reduce)');
 // The photo train stops car by car. It rolls from its cab to the first photo when you reach it, and you can also grab it and pull.
 const coaches=$$('.coach'),stopOf=c=>c.offsetLeft+(c.offsetWidth-reel.clientWidth)/2,nearest=x=>coaches.reduce((b,c,i)=>Math.abs(stopOf(c)-x)<Math.abs(stopOf(coaches[b])-x)?i:b,0);
@@ -343,8 +352,18 @@ reel.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefaul
 
 /* ---- Inside the train: the camera moves from a car's photo to the same photo in the window, and back the same way ---- */
 let hold=false; // the map's trains rest while you are inside, so the move stays smooth
-{const ride=$('#ride'),strap=`<svg viewBox="0 0 60 150" aria-hidden="true"><path fill="#fff" stroke="#b9c2d6" stroke-width="2" d="M25-4h10v88H25z"/><path fill="#5f8a86" d="M20 78h20v14H20zM26 92h8v8h-8z"/><path d="M30 101q5 0 8 5l13 24q4 10-7 10H16q-11 0-7-10l13-24q3-5 8-5z" fill="none" stroke="#f0703a" stroke-width="8" stroke-linejoin="round"/></svg>`;
- $('#aisle').innerHTML=personal.map(p=>`<div class="cabin"><div class="rail"></div><div class="seat"></div><div class="base"></div><div class="floor"></div><div class="jamb"></div><div class="door"><i><span class="glass"></span></i><i><span class="glass"></span></i></div><div class="view">${pic(p)}</div><div class="pole"></div><div class="straps">${strap.repeat(5)}</div></div>`).join('');
+{const ride=$('#ride'),arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',strap=`<svg viewBox="0 0 60 150" aria-hidden="true"><path fill="#fff" stroke="#b9c2d6" stroke-width="2" d="M25-4h10v88H25z"/><path fill="#5f8a86" d="M20 78h20v14H20zM26 92h8v8h-8z"/><path d="M30 101q5 0 8 5l13 24q4 10-7 10H16q-11 0-7-10l13-24q3-5 8-5z" fill="none" stroke="#f0703a" stroke-width="8" stroke-linejoin="round"/></svg>`;
+ $('#aisle').innerHTML=personal.map(p=>`<div class="cabin"><div class="rail"></div><div class="seat"></div><div class="base"></div><div class="floor"></div><div class="jamb"></div><div class="door"><i><span class="glass"></span></i><i><span class="glass"></span></i></div><div class="view" role="group" aria-roledescription="carousel" aria-label="Photos: ${p.label}"><div class="roll">${p.photos.map((q,i)=>`<div class="slide">${pic({src:q.src,label:`${p.label}, photo ${i+1}`})}</div>`).join('')}</div>${p.photos.length>1?`<button type="button" class="turnL" aria-label="Previous photo">${arrow}</button><button type="button" class="turnR" aria-label="Next photo">${arrow}</button><div class="dots">${p.photos.map((q,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1} of ${p.photos.length}"></button>`).join('')}</div>`:''}</div><div class="pole"></div><div class="straps">${strap.repeat(5)}</div></div>`).join('');
+ // The window: arrows, dots, arrow keys, the wheel, a swipe or a mouse drag all turn the photo
+ const seen=personal.map(()=>0),views=[...$('#aisle').querySelectorAll('.view')];
+ const show=(c,i)=>{const v=views[c],n=personal[c].photos.length;seen[c]=i=Math.max(0,Math.min(n-1,i));const roll=v.querySelector('.roll');roll.style.transition='';roll.style.transform=`translateX(${-100*i}%)`;[...roll.children].forEach((e,j)=>e.setAttribute('aria-hidden',j!==i));if(n>1){v.querySelector('.turnL').disabled=i===0;v.querySelector('.turnR').disabled=i===n-1;v.querySelectorAll('.dots button').forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}};
+ views.forEach((v,c)=>{show(c,0);let d=null;const roll=v.querySelector('.roll');
+  v.onclick=e=>{const b=e.target.closest('button');if(b)show(c,b.dataset.i?+b.dataset.i:seen[c]+(b.className==='turnR'?1:-1))};
+  v.onpointerdown=e=>{if(e.button||!e.isPrimary||e.target.closest('button'))return;v.setPointerCapture(e.pointerId);d={x:e.clientX,px:e.clientX,t:e.timeStamp,v:0,dx:0}};
+  v.onpointermove=e=>{if(!d)return;const dt=e.timeStamp-d.t;if(dt>0)d.v=.6*d.v+.4*(e.clientX-d.px)/dt;d.px=e.clientX;d.t=e.timeStamp;d.dx=e.clientX-d.x;const stuck=(d.dx>0&&!seen[c])||(d.dx<0&&seen[c]===personal[c].photos.length-1);roll.style.transition='none';roll.style.transform=`translateX(calc(${-100*seen[c]}% + ${stuck?d.dx/4:d.dx}px))`;v.classList.add('held')};
+  v.onpointerup=v.onpointercancel=e=>{if(!d)return;const {dx,v:speed}=d,far=Math.abs(dx)>v.clientWidth*.18||(Math.abs(dx)>12&&Math.abs(speed)>.4&&speed*dx>0);d=null;v.classList.remove('held');void roll.offsetWidth;show(c,seen[c]+(far&&e.type==='pointerup'?(dx<0?1:-1):0))};
+  v.ondragstart=()=>false;
+  let quiet=0;v.addEventListener('wheel',e=>{const q=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,first=e.timeStamp-quiet>160;quiet=e.timeStamp;if(first&&Math.abs(q)>3)show(c,seen[c]+(q>0?1:-1))},{passive:true})});
  let at=0,from=null;const go=i=>{at=Math.max(0,Math.min(personal.length-1,i));$('#aisle').style.transform=`translateX(${-100*at}%)`;[...$('#aisle').children].forEach((c,j)=>c.inert=j!==at);$('#led').textContent=`Car ${at+1} of ${personal.length}: ${personal[at].label}`;$('#back').disabled=at===0;$('#ahead').disabled=at===personal.length-1};
  // The outside view and the inside view share one camera, so the photo stays lined up through the whole move.
  const zoom=$('#zoom'),box=e=>e.getBoundingClientRect(),EASE='cubic-bezier(.62,.02,.2,1)';let busy=false;
@@ -361,11 +380,11 @@ let hold=false; // the map's trains rest while you are inside, so the move stays
   await Promise.all(run.map(x=>x.finished));if(!inward)ride.close();run.forEach(x=>x.cancel());out.remove();busy=false};
  $('#consist').onclick=e=>{const u=e.target.closest('.unit');if(!u||busy)return;$('#aisle').style.transition='none';go([...u.parentNode.children].indexOf(u)-1);ride.showModal();$('#off').focus({preventScroll:true});void ride.offsetWidth;$('#aisle').style.transition='';hold=true;move(true)};
  // leaving returns to whichever car you are in now
- const leave=()=>{if(busy||!ride.open)return;const c=$('#consist').children[at+1],q=box(c),R=box(reel);if(q.left<R.left||q.right>R.right)reel.scrollBy({left:q.left+q.width/2-R.left-R.width/2,behavior:'instant'});hold=false;from=c.querySelector('.enter');move(false)};
+ const leave=()=>{if(busy||!ride.open)return;const c=$('#consist').children[at+1],q=box(c),R=box(reel);c.querySelector('.pane').innerHTML=pic({label:personal[at].label,src:personal[at].photos[seen[at]].src});if(q.left<R.left||q.right>R.right)reel.scrollBy({left:q.left+q.width/2-R.left-R.width/2,behavior:'instant'});hold=false;from=c.querySelector('.enter');move(false)};
  ride.oncancel=e=>{e.preventDefault();leave()};ride.onclose=()=>from?.focus({preventScroll:true});$('#shut').onclick=leave;
  $('#off').onclick=leave;$('#back').onclick=()=>go(at-1);$('#ahead').onclick=()=>go(at+1);
- ride.onkeydown=e=>{if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)};
- ride.addEventListener('wheel',e=>e.preventDefault(),{passive:false});let tx=0;ride.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});ride.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});ride.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(at+(d<0?1:-1))})}
+ ride.onkeydown=e=>{if(e.key==='ArrowRight')show(at,seen[at]+1);if(e.key==='ArrowLeft')show(at,seen[at]-1)};
+ ride.addEventListener('wheel',e=>e.preventDefault(),{passive:false});let tx=null;ride.addEventListener('touchstart',e=>tx=e.target.closest('.view')?null:e.touches[0].clientX,{passive:true});ride.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});ride.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(at+(d<0?1:-1))})}
 
 const COL={red:'#e8283c',gold:'#f7b81f',blue:'#2f95ea'};
 /* ---- The ticket machine prints a ticket for the season you pick ---- */
@@ -417,7 +436,7 @@ function layout(){
  const hero=$('#top'),secs=$$('.stop');[hero,...secs].forEach(e=>e.style.height='');
  // The sign fills the space between the red line and the gold line, then its text grows until it is full.
  const sign=hero.querySelector('.name'),scale=u=>{sign.style.setProperty('--u',u+'px');return sign.offsetHeight};sign.style.height='';let rows=0;
- root.style.setProperty('--sign',(C-14)*G+'px');
+ root.style.setProperty('--sign',(C-14)*G+'px');root.style.setProperty('--case',Math.max(12,Math.min(16,Math.round((C-5)/2)))*G+'px');
  if(big){rows=Math.max(9,Math.min(20,Math.floor((vh-59)/G)-5));while(scale(.96)>rows*G)rows++;let u=.96;while(u<2.4&&scale(u+.02)<=rows*G)u+=.02;scale(u);sign.style.height=rows*G+'px'}
  else{const least=mid?1:.95;let u=Math.max(least,Math.min(1.6,sign.offsetWidth/500));while(u>least&&scale(u)>vh-59-G*3.5)u-=.04;scale(Math.max(least,u))}
  const top0=mat.getBoundingClientRect().top,nameRows=Math.ceil((sign.getBoundingClientRect().bottom-top0)/G);
