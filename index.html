@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rishith Chintala, marketing and photography portfolio</title>
-<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with Getty Images work and a photo diary that opens into a train car, then poster designs, Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
+<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with a photo diary that opens into a train car, then poster designs, Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
 <meta name="description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship.">
 <link rel="canonical" href="https://120974.github.io/Portfolio-V2-Final/">
 <meta property="og:type" content="website"><meta property="og:title" content="Rishith Chintala"><meta property="og:description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship."><meta property="og:url" content="https://120974.github.io/Portfolio-V2-Final/"><meta property="og:image" content="https://120974.github.io/Portfolio-V2-Final/preview.png">
@@ -70,29 +70,13 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .paper p{max-width:62ch}p{text-wrap:pretty}
 
 /* the brand and the two stops inside it */
-.brand{background:var(--ink);color:#fff;margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:calc(var(--g)*1.25);align-items:center}.brand p{font-size:clamp(20px,1.9vw,26px);line-height:1.4;font-weight:600}
-.ways{display:grid}.ways a{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;align-items:center;padding:15px 0;border-top:2px solid #ffffff59;text-decoration:none}.ways a:last-child{border-bottom:2px solid #ffffff59}
-.ways a::before{content:"";grid-row:1/3;width:30px;height:30px;border-radius:50%;border:8px solid #2f95ea;background:var(--ink)}.ways b{font-size:22px;line-height:1.25}.ways span{color:#cbd8ec}.ways a:hover b{text-decoration:underline;text-underline-offset:4px}
+.brand{background:var(--ink);color:#fff;margin-top:14px}.brand p{font-size:clamp(22px,2.3vw,32px);line-height:1.35;font-weight:600;max-width:30em}
 .sub{padding-top:calc(var(--g)*1.5)}.sub>h3{font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.025em;background:var(--mat);width:fit-content;padding:8px 16px 8px 0}
 .sub>.lead{background:var(--mat);width:fit-content;padding:2px 14px 6px 0;font-size:19px;line-height:1.5}
 
-/* Getty */
-.getty{margin-top:14px}.getty .paper{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--g)*1.25);align-items:center}.getty .facts{margin:0}
 .facts{border-top:3px solid var(--ink);margin-top:26px}
 .facts div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #12152f40;align-items:baseline}.facts div:last-child{border:0;padding-bottom:0}
 .facts dd{font-weight:700;font-size:18px;line-height:1.3}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
-.slot{aspect-ratio:4/3;background:var(--mat);border:2.5px dashed #fff;display:grid;place-content:center;text-align:center;font-weight:700;font-size:20px;line-height:1.3}
-.slot small{display:block;font-weight:450;font-size:16px}
-.slot img{width:100%;height:100%;object-fit:cover}
-.slot:has(img){display:block;border:10px solid #fff;box-shadow:10px 12px 0 var(--deep)}
-.steps{margin-top:var(--g);background:var(--pale);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:0}
-.steps li{padding:0 22px;position:relative}
-.steps li::before{content:"";position:absolute;top:8px;left:0;right:0;height:8px;background:var(--navy)}
-.steps li:first-child::before{left:32px}.steps li:last-child::before{right:calc(100% - 36px)}
-.steps li::after{content:"";position:absolute;top:0;left:22px;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--navy)}
-.steps h3{margin:40px 0 6px}
-
 /* posters hang in station ad frames */
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:14px}
 .bill{appearance:none;font:700 20px/1.3 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;aspect-ratio:2/3;padding:0;border:14px solid var(--ink);outline:3px solid #fff;outline-offset:-14px;border-radius:4px;background:var(--navy);box-shadow:10px 12px 0 var(--deep);display:grid;place-content:center;text-align:center;overflow:hidden}
@@ -191,29 +175,22 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
  #pigon,#posters,#team-9477,#about,#contact{--l:3;--r:.6}
 }
 @media(max-width:899px){
- .getty .paper,.brand{grid-template-columns:minmax(0,1fr);gap:24px}
  .team,.awards,.last{grid-template-columns:minmax(0,1fr)}.awards{gap:18px}.bots{grid-template-columns:1fr 1fr;align-items:end;padding:12px 6px}.bots svg{width:min(88%,260px)}.tk{max-width:460px}
  nav div a::before{display:none}nav div a{padding:0 10px;font-size:15px}
  nav b{font-size:17px}nav{gap:10px}
  
  
- .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
- .steps li:nth-child(2)::before{right:0}.steps li:nth-child(3)::before{left:0}
 }
 @media(max-width:599px){
  body{font-size:16px}nav{padding:0 6px}nav b{display:none}nav div{width:100%;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);padding-right:30px}nav div a{padding:0 9px}nav div a::before{display:block}
  .wall{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bill{border-width:9px;outline-offset:-9px;font-size:17px;box-shadow:6px 7px 0 var(--deep)}.wall .bill:first-child{grid-column:1/-1}
- .slots{gap:8px}.slot{aspect-ratio:3/4;font-size:16px;padding:4px}.slot small{font-size:14px;line-height:1.25}.slots:has(img){grid-template-columns:minmax(0,1fr);gap:var(--g)}.slot:has(img){aspect-ratio:4/3;padding:0}
+ 
  .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.end .big{font-size:17px}.ticket>div{padding:20px 10px 20px 18px}.ticket dl div{grid-template-columns:1fr;gap:0}.ticket{grid-template-columns:minmax(0,1fr) 42px}.tk{filter:drop-shadow(7px 8px 0 var(--deep))}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
  #net text{font-size:15px;stroke-width:7px}#net .num text{font-size:10px}#net .deg{font-size:13px}
  .hero{padding-inline:calc(var(--x0) + 4px)}.name{box-shadow:7px 8px 0 var(--deep)}#board small{display:none}
  #pigon,#posters,#team-9477,#about,#contact{--l:2.1;--r:.2}.due{font-size:15px;padding:6px 11px}
  .paper{box-shadow:7px 8px 0 var(--deep)}
- .team,.awards,.kit,.steps{grid-template-columns:minmax(0,1fr)}
- .steps{row-gap:0;padding-left:22px}.steps li{padding:0 0 22px 44px}.steps li:last-child{padding-bottom:0}
- .steps h3{margin-top:0}
- .steps li::before,.steps li:nth-child(n)::before{left:8px;right:auto;width:8px;height:auto;top:12px;bottom:-12px}.steps li:last-child::before{display:none}
- .steps li::after{left:0}
+ .team,.awards,.kit{grid-template-columns:minmax(0,1fr)}
  .jobs li{grid-template-columns:28px minmax(0,1fr);gap:2px 14px}.jobs span,.jobs p{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){.straps svg,.glass::before{animation:none}.cars{transition:none}html{scroll-behavior:auto}}
@@ -226,7 +203,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <main id="mat"><div id="grid"></div><svg id="net" role="group" aria-label="Subway map on a cutting mat. The blue photography line and the gold design line cross at a stop called Marketing, then split and cross the red portfolio line on bridges down the whole page."></svg><div id="cars" aria-hidden="true"></div>
 
 <section class="hero" id="top"><div class="name"><div><h1>Rishith Chintala</h1>
-<p>I'm a first-year marketing student at Georgia State. I run a photography brand called Pigon Productions, shoot stock for Getty Images, and led design and documentation for an award-winning robotics team.</p>
+<p>I'm a first-year marketing student at Georgia State. I shoot under my own photography brand, Pigon Productions, and I led design and documentation for an award-winning robotics team.</p>
 <div id="board"><div>Pick a line, or scroll to ride the red one</div>
 <a href="#posters"><i style="background:#f7b81f"></i><b>Design<small>Posters, Team 9477</small></b><span id="due-gold" aria-hidden="true"></span></a>
 <a href="#pigon"><i style="background:#2f95ea"></i><b>Photography<small>Pigon Productions</small></b><span id="due-blue" aria-hidden="true"></span></a>
@@ -234,16 +211,8 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <div class="btns"><a class="btn y" href="#pigon">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div></div></section>
 
 <section class="stop right" id="pigon"><h2>Pigon Productions</h2><div class="due" aria-hidden="true"></div>
-<div class="paper brand"><p>Pigon Productions is my photography brand. It isn't a company, just the name behind the stock photos I shoot and the ones I take for fun.</p>
-<div class="ways"><a href="#getty"><b>Getty Images</b><span>Stock photos, on contract</span></a><a href="#diary"><b>Photo diary</b><span>Personal photos, on a train</span></a></div></div>
-<div class="sub" id="getty"><h3>Stock photos for Getty Images</h3>
-<div class="getty"><div class="paper"><div><p style="font-size:20px;line-height:1.45">A stock photo only works if someone needs it. Before I shoot, I look at visual trends and buyer demand, then choose subjects brands and agencies can use.</p><p style="margin-top:14px">Every image has to meet Getty's quality and licensing standards before it goes into the library.</p></div>
-<dl class="facts"><div><dt>Role</dt><dd>Contributing photographer</dd></div><div><dt>When</dt><dd>August 2025 to now</dd></div><div><dt>Shoots</dt><dd>Studio, travel, product</dd></div></dl></div>
-</div>
-<div class="slots" id="licensed"></div>
-<ul class="paper steps"><li><h3>Research</h3><p>Study trends and buyer demand to choose subjects.</p></li><li><h3>Shoot</h3><p>Plan the concept, then shoot it in studio or on location.</p></li><li><h3>Edit</h3><p>Finish the files in Lightroom and Photoshop.</p></li><li><h3>Get found</h3><p>Write the keywords and descriptions buyers search for.</p></li></ul>
-</div>
-<div class="sub" id="diary"><h3>Photo diary</h3><p class="lead">I'm a hobbyist too. Nobody asked for these and nobody's licensing them.</p>
+<div class="paper brand"><p>Pigon Productions is my photography brand. It isn't a company, just the name behind the photos I take.</p></div>
+<div class="sub" id="diary"><h3>Photo diary</h3><p class="lead">The photos I take for fun. Step into a train car to see each one up close.</p>
 <div class="reel" id="reel" tabindex="0" role="group" aria-label="Personal photos on a train, scroll sideways"><div class="consist" id="consist"></div></div>
 <div class="turn"><button class="btn y" type="button" id="step">Step inside</button><button class="btn" type="button" id="prev">Previous car</button><button class="btn" type="button" id="next">Next car</button></div></div>
 </section>
@@ -262,7 +231,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <div class="paper about"><p class="intro" style="max-width:none">I'm studying for a B.B.A. in Marketing at Georgia State's J. Mack Robinson College of Business and expect to graduate in May 2030.</p>
 <ul class="jobs">
 <li class="now"><h3>Mentor, FIRST Robotics Team 9477</h3><span>Aug 2026 to now</span><p>Design, documentation and team operations.</p></li>
-<li class="now"><h3>Contributing Photographer, Getty Images</h3><span>Aug 2025 to now</span><p>Trend research, commercial shoots, editing and keywording.</p></li>
+<li class="now"><h3>Photographer, Pigon Productions</h3><span>Ongoing</span><p>My own brand. Studio, travel and product photos, edited in Lightroom and Photoshop.</p></li>
 <li><h3>Documentation Lead, FIRST Robotics Team 9477</h3><span>Aug 2024 to May 2026</span><p>Team graphics, visual branding and robot mechanisms.</p></li>
 <li><h3>Engineering Intern, Lambert High School</h3><span>Aug 2024 to May 2026</span><p>Built 3D and architectural models, ran CNC and laser equipment, and wrote guides to train students.</p></li>
 <li class="now"><h3>Competitor and Assistant Instructor, Georgia Kendo Association</h3><span>Jun 2021 to now</span><p>Regional tournaments, and teaching beginners the fundamentals.</p></li></ul>
@@ -277,7 +246,6 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <dialog id="big" aria-label="Poster"></dialog>
 <script>{
 /* ---- Photos: put an image path or data URI in src and the dashed outline becomes the picture ---- */
-const licensed=[{src:'',label:'Studio'},{src:'',label:'Travel'},{src:'',label:'Product'}];
 const posters=[{src:'',label:'Poster one'},{src:'',label:'Poster two'},{src:'',label:'Poster three'}];
 const personal=[{src:'',label:'Atlanta'},{src:'',label:'Kendo'},{src:'',label:'Travel'},{src:'',label:'Friends'},{src:'',label:'Around campus'}];
 
@@ -285,7 +253,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pic=p=>p.src?`<img src="${p.src}" alt="${p.label}">`:`<span>${p.label}<small>Photo on its way</small></span>`;
 $('#wall').innerHTML=posters.map((p,i)=>p.src?`<button class="bill" type="button" data-i="${i}" aria-label="Enlarge ${p.label}"><img src="${p.src}" alt="${p.label}"></button>`:`<div class="bill"><span>${p.label}<small>Design on its way</small></span></div>`).join('');
 $('#wall').onclick=e=>{const b=e.target.closest('button');if(b){const p=posters[b.dataset.i];$('#big').innerHTML=`<img src="${p.src}" alt="${p.label}"><button class="btn y">Close</button>`;$('#big').showModal()}};$('#big').onclick=()=>$('#big').close();
-$('#licensed').innerHTML=licensed.map(p=>`<div class="slot">${pic(p)}</div>`).join('');
+
 
 /* ---- Train drawings, seen from above, 40 units wide. Every train is cab, three cars, cab. ---- */
 const fan=(x,y=0,k=1)=>`<use href="#fan" transform="translate(${x} ${y}) scale(${k})"/>`;
@@ -427,12 +395,12 @@ function layout(){
  const lw=big?16:mid?12:8;
  ['red','blue','gold'].forEach(f=>t.push(`<path d="${path[f].d}" fill="none" stroke="#006a50" stroke-width="${lw+(mid?10:5)}"/><path d="${path[f].d}" fill="none" stroke="${COL[f]}" stroke-width="${lw}"/>`));
  const ring=([x,y],f)=>`<circle cx="${x}" cy="${y}" r="${lw*.72}" fill="#12152f" stroke="${COL[f]}" stroke-width="${lw*.36}"/>`;
- const hub=P(cx,cy),go={Posters:'posters','Team 9477':'team-9477','Getty Images':'getty','Photo diary':'diary',Marketing:'about'};
+ const hub=P(cx,cy),go={Posters:'posters','Team 9477':'team-9477','Pigon Productions':'pigon','Photo diary':'diary',Marketing:'about'};
  const link=(txt,h,[x,y])=>`<a href="#${go[txt]}">${h}<circle class="hit" cx="${x}" cy="${y}" r="${mid?26:20}"/></a>`;
  const name=([x,y],txt,s,dy=0,big2)=>link(txt,`<text x="${x+s*(lw+(mid?10:6))}" y="${y+6+dy}" text-anchor="${s>0?'start':'end'}"${big2?` style="font-weight:800;font-size:${mid?22:17}px"`:''}>${txt}</text>`,[x,y]);
  const stopAt=big?{gold:[P(C-4.3,3.3),P(C-11,9)],blue:[P(cx,2.7),P(cx+2.5,R-5.5)]}:{gold:[P(3.6,cy),P(C-2.7,cy)],blue:[P(3.6,T+1),P(cx,T+6.2)]};
-  if(big)t.push(name([stopAt.gold[0][0]+8,stopAt.gold[0][1]],'Posters',1,8),name(stopAt.gold[1],'Team 9477',1),name(stopAt.blue[0],'Getty Images',1),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,31,1));
- else{const u=(p,s)=>link(s,`<text x="${p[0]}" y="${p[1]+(mid?34:25)}" text-anchor="middle">${s}</text>`,p);t.push(u(stopAt.gold[0],'Posters'),u(stopAt.gold[1],'Team 9477'),u(stopAt.blue[0],'Getty Images'),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,mid?-23:-18,1))}
+  if(big)t.push(name([stopAt.gold[0][0]+8,stopAt.gold[0][1]],'Posters',1,8),name(stopAt.gold[1],'Team 9477',1),name(stopAt.blue[0],'Pigon Productions',-1),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,31,1));
+ else{const u=(p,s)=>link(s,`<text x="${p[0]}" y="${p[1]+(mid?34:25)}" text-anchor="middle">${s}</text>`,p);t.push(u(stopAt.gold[0],'Posters'),u(stopAt.gold[1],'Team 9477'),u(stopAt.blue[0],'Pigon Productions'),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,mid?-23:-18,1))}
  for(const f in stopAt)stopAt[f].forEach(p=>t.push(ring(p,f)));
  t.push(`<circle cx="${hub[0]}" cy="${hub[1]}" r="${lw*1.05}" fill="#fff" stroke="#12152f" stroke-width="${lw*.42}"/>`);
  const tag=([x,y],f,txt,s)=>`<text x="${x}" y="${y+5}" text-anchor="${s>0?'start':'end'}" class="ln">${txt}</text>`;
