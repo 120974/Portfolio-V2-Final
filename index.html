@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rishith Chintala, marketing and photography portfolio</title>
-<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with a photo diary that opens into a train car, then poster designs, Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
+<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with event photos and a photo diary that opens into a train car, then poster designs, Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
 <meta name="description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship.">
 <link rel="canonical" href="https://120974.github.io/Portfolio-V2-Final/">
 <meta property="og:type" content="website"><meta property="og:title" content="Rishith Chintala"><meta property="og:description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship."><meta property="og:url" content="https://120974.github.io/Portfolio-V2-Final/"><meta property="og:image" content="https://120974.github.io/Portfolio-V2-Final/preview.png">
@@ -44,7 +44,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 #board a{text-decoration:none}#board a:hover b,#board a:focus-visible b{text-decoration:underline;text-underline-offset:4px}#board div,#board a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7em;align-items:center;min-height:2.4em;border-bottom:1px solid #ffffff2e}#board div:first-child{font-weight:450;font-size:.9em;min-height:2.2em;grid-template-columns:minmax(0,1fr)}
 #board i{width:1.06em;height:1.06em;border-radius:50%}#board small{font-size:.88em;font-weight:450;color:#cbd8ec;margin-left:.5em}#board em{font-style:normal;font-weight:450;font-size:.88em;color:#cbd8ec;margin-left:.6em}#board span{color:var(--sun);font-variant-numeric:tabular-nums;font-weight:700}
 .name .btns{margin:0;gap:calc(var(--u)*12)}.name .btn{font-size:calc(var(--u)*17);min-height:max(44px,calc(var(--u)*46));padding:0 1.15em}
-.car{position:absolute;left:0;top:0;will-change:transform}
+.car{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .car svg{display:block;overflow:visible}
 
 /* sections sit on the grid */
@@ -70,13 +70,21 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .paper p{max-width:62ch}p{text-wrap:pretty}
 
 /* the brand and the two stops inside it */
-.brand{background:var(--ink);color:#fff;margin-top:14px}.brand p{font-size:clamp(22px,2.3vw,32px);line-height:1.35;font-weight:600;max-width:30em}
+.brand{background:var(--ink);color:#fff;margin-top:14px}.brand{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:calc(var(--g)*1.25);align-items:center}.brand p.more{font-size:19px;font-weight:450;line-height:1.5;color:#dfe6f6;margin-top:16px}.brand .facts{margin:0;border-color:#fff}.brand .facts div{border-color:#ffffff40}.brand p{font-size:clamp(22px,2.3vw,32px);line-height:1.35;font-weight:600;max-width:30em}
 .sub{padding-top:calc(var(--g)*1.5)}.sub>h3{font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.025em;background:var(--mat);width:fit-content;padding:8px 16px 8px 0}
 .sub>.lead{background:var(--mat);width:fit-content;padding:2px 14px 6px 0;font-size:19px;line-height:1.5}
 
 .facts{border-top:3px solid var(--ink);margin-top:26px}
 .facts div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #12152f40;align-items:baseline}.facts div:last-child{border:0;padding-bottom:0}
 .facts dd{font-weight:700;font-size:18px;line-height:1.3}
+/* event photos sit in platform display cases */
+.case{margin:14px 0 0;background:var(--ink);box-shadow:12px 14px 0 var(--deep);border-top:6px solid #fff;padding:0 18px 18px}.case+.case{margin-top:var(--g)}
+.case figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px;padding:14px 2px}.case figcaption b{font-size:22px}.case figcaption span{color:#cbd8ec}
+.case>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shot{appearance:none;font:700 20px/1.3 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;background:var(--navy);border:0;padding:8px;aspect-ratio:3/2;display:grid;place-content:center;text-align:center}.shot small{display:block;font-weight:450;font-size:16px}
+.shot:first-child{grid-area:1/1/3/3;aspect-ratio:auto}.case:nth-child(even) .shot:first-child{grid-area:1/2/3/4}
+.shot:has(img){padding:0;display:block;cursor:zoom-in}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+
 /* posters hang in station ad frames */
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:14px}
 .bill{appearance:none;font:700 20px/1.3 "Inter Tight",Helvetica,Arial,sans-serif;color:#fff;aspect-ratio:2/3;padding:0;border:14px solid var(--ink);outline:3px solid #fff;outline-offset:-14px;border-radius:4px;background:var(--navy);box-shadow:10px 12px 0 var(--deep);display:grid;place-content:center;text-align:center;overflow:hidden}
@@ -98,9 +106,9 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 
 /* the photo train */
 .reel{position:relative;margin-top:14px;background:var(--deep);border:3px solid #fff;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
-.consist{--h:clamp(250px,30vw,370px);width:max-content;display:flex;align-items:center;padding:34px 90px 50px clamp(30px,5vw,70px);gap:26px;position:relative;
- background:linear-gradient(#cbd8ec,#cbd8ec) 0 26%/100% 6px no-repeat,linear-gradient(#cbd8ec,#cbd8ec) 0 70%/100% 6px no-repeat,repeating-linear-gradient(90deg,#fff 0 14px,transparent 0 44px) 0 50%/100% 72% no-repeat}
-.unit{flex:none;height:var(--h);position:relative;scroll-snap-align:center;filter:drop-shadow(12px 16px 0 #071c1a)}
+.consist{--h:clamp(250px,30vw,370px);width:max-content;display:flex;align-items:center;padding:42px 90px 42px clamp(30px,5vw,70px);gap:26px;position:relative;
+ background:linear-gradient(#cbd8ec,#cbd8ec) 0 calc(50% - var(--h)*.27)/100% 6px no-repeat,linear-gradient(#cbd8ec,#cbd8ec) 0 calc(50% + var(--h)*.27)/100% 6px no-repeat,repeating-linear-gradient(90deg,#fff 0 14px,transparent 0 44px) 0 50%/100% calc(var(--h)*.86) no-repeat}
+.unit{flex:none;height:var(--h);position:relative;scroll-snap-align:center;filter:drop-shadow(8px 10px 0 #071c1a)}
 .unit svg{height:100%;display:block}
 .coach{width:calc(var(--h)*1.72);background:#fff;border-radius:12px;box-shadow:inset 0 10px 0 #fff,inset 0 -10px 0 #fff,inset 0 17px 0 var(--pale),inset 0 -17px 0 var(--pale)}
 .coach::before{content:"";position:absolute;inset:26px 0;background:var(--navy)}
@@ -175,6 +183,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
  #pigon,#posters,#team-9477,#about,#contact{--l:3;--r:.6}
 }
 @media(max-width:899px){
+ .brand{grid-template-columns:minmax(0,1fr);gap:24px}
  .team,.awards,.last{grid-template-columns:minmax(0,1fr)}.awards{gap:18px}.bots{grid-template-columns:1fr 1fr;align-items:end;padding:12px 6px}.bots svg{width:min(88%,260px)}.tk{max-width:460px}
  nav div a::before{display:none}nav div a{padding:0 10px;font-size:15px}
  nav b{font-size:17px}nav{gap:10px}
@@ -183,6 +192,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 }
 @media(max-width:599px){
  body{font-size:16px}nav{padding:0 6px}nav b{display:none}nav div{width:100%;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);padding-right:30px}nav div a{padding:0 9px}nav div a::before{display:block}
+ .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.case>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.case .shot:first-child,.case:nth-child(even) .shot:first-child{grid-area:auto/1/auto/3;aspect-ratio:3/2}.shot{font-size:16px}.shot small{font-size:14px}
  .wall{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bill{border-width:9px;outline-offset:-9px;font-size:17px;box-shadow:6px 7px 0 var(--deep)}.wall .bill:first-child{grid-column:1/-1}
  
  .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.end .big{font-size:17px}.ticket>div{padding:20px 10px 20px 18px}.ticket dl div{grid-template-columns:1fr;gap:0}.ticket{grid-template-columns:minmax(0,1fr) 42px}.tk{filter:drop-shadow(7px 8px 0 var(--deep))}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
@@ -211,7 +221,9 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <div class="btns"><a class="btn y" href="#pigon">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div></div></section>
 
 <section class="stop right" id="pigon"><h2>Pigon Productions</h2><div class="due" aria-hidden="true"></div>
-<div class="paper brand"><p>Pigon Productions is my photography brand. It isn't a company, just the name behind the photos I take.</p></div>
+<div class="paper brand"><div><p>Pigon Productions is my photography brand. It isn't a company, just the name behind the photos I take.</p><p class="more">I plan the shoot, take the photos and edit them myself, whether it's an event, a product or a trip.</p></div>
+<dl class="facts"><div><dt>Shoots</dt><dd>Events, studio, travel, product</dd></div><div><dt>Camera</dt><dd>Sony a6700</dd></div><div><dt>Editing</dt><dd>Lightroom, Photoshop</dd></div><div><dt>Base</dt><dd>Atlanta</dd></div></dl></div>
+<div class="sub" id="events"><h3>Event photos</h3><div id="cases"></div></div>
 <div class="sub" id="diary"><h3>Photo diary</h3><p class="lead">The photos I take for fun. Step into a train car to see each one up close.</p>
 <div class="reel" id="reel" tabindex="0" role="group" aria-label="Personal photos on a train, scroll sideways"><div class="consist" id="consist"></div></div>
 <div class="turn"><button class="btn y" type="button" id="step">Step inside</button><button class="btn" type="button" id="prev">Previous car</button><button class="btn" type="button" id="next">Next car</button></div></div>
@@ -243,16 +255,20 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <div class="tk"><div class="ticket"><div><b>Single ride</b><dl><div><dt>Passenger</dt><dd>Rishith Chintala</dd></div><div><dt>From</dt><dd>Georgia State, Atlanta</dd></div><div><dt>To</dt><dd>Your marketing team</dd></div><div><dt>Valid</dt><dd>Spring or summer 2027</dd></div></dl></div><svg viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8283c" d="M0 0h20v200H0z"/><path fill="#2f95ea" d="M20 0h20v200H20z"/><path fill="#f7b81f" d="M40 0h20v200H40z"/></svg></div></div></div></section>
 </main>
 <dialog id="ride" aria-label="Inside the photo train"><div class="dim"></div><div id="zoom"><div class="cars" id="aisle"></div></div><div class="led" id="led" aria-live="polite"></div><button class="x" type="button" id="shut" aria-label="Back to the map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2 18 18M18 2 2 18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></button><div class="ctl"><button class="btn" type="button" id="back">Previous</button><button class="btn y" type="button" id="off">Back to the map</button><button class="btn" type="button" id="ahead">Next</button></div></dialog>
-<dialog id="big" aria-label="Poster"></dialog>
+<dialog id="big" aria-label="Photo or poster, enlarged"></dialog>
 <script>{
 /* ---- Photos: put an image path or data URI in src and the dashed outline becomes the picture ---- */
+const events=[ // one display per event: the first photo is the big one, and you can add as many events as you like
+ {name:'Event one',when:'Name and date on their way',photos:[{src:'',label:'Main photo'},{src:'',label:'Photo two'},{src:'',label:'Photo three'}]},
+ {name:'Event two',when:'Name and date on their way',photos:[{src:'',label:'Main photo'},{src:'',label:'Photo two'},{src:'',label:'Photo three'}]}];
 const posters=[{src:'',label:'Poster one'},{src:'',label:'Poster two'},{src:'',label:'Poster three'}];
 const personal=[{src:'',label:'Atlanta'},{src:'',label:'Kendo'},{src:'',label:'Travel'},{src:'',label:'Friends'},{src:'',label:'Around campus'}];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pic=p=>p.src?`<img src="${p.src}" alt="${p.label}">`:`<span>${p.label}<small>Photo on its way</small></span>`;
 $('#wall').innerHTML=posters.map((p,i)=>p.src?`<button class="bill" type="button" data-i="${i}" aria-label="Enlarge ${p.label}"><img src="${p.src}" alt="${p.label}"></button>`:`<div class="bill"><span>${p.label}<small>Design on its way</small></span></div>`).join('');
-$('#wall').onclick=e=>{const b=e.target.closest('button');if(b){const p=posters[b.dataset.i];$('#big').innerHTML=`<img src="${p.src}" alt="${p.label}"><button class="btn y">Close</button>`;$('#big').showModal()}};$('#big').onclick=()=>$('#big').close();
+$('#cases').innerHTML=events.map(e=>`<figure class="case"><figcaption><b>${e.name}</b><span>${e.when}</span></figcaption><div>${e.photos.map(p=>p.src?`<button class="shot" type="button" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="shot">${pic(p)}</div>`).join('')}</div></figure>`).join('');
+document.addEventListener('click',e=>{const m=e.target.closest('button.bill,button.shot')?.querySelector('img');if(m){$('#big').innerHTML='<button class="btn y">Close</button>';$('#big').prepend(m.cloneNode());$('#big').showModal()}});$('#big').onclick=()=>$('#big').close();
 
 
 /* ---- Train drawings, seen from above, 40 units wide. Every train is cab, three cars, cab. ---- */
@@ -329,7 +345,7 @@ const makeTrain=(f,k)=>{const {svg:under,box:cars}=level[f];const spine=['shade'
  let shown=true;const show=v=>{if(v!==shown){shown=v;list.forEach(c=>c.e.style.display=v?'':'none');spine.forEach(p=>p.style.display=v?'':'none')}};
  return{put(path,s){const half=LEN*k/2,[,my]=path.at(s),top=scrollY-half-120,bot=scrollY+innerHeight+half+120;if(my<top||my>bot)return show(false);show(true);
   const run=(a,b,dx,dy)=>{let d='';const n=Math.ceil((b-a)/8);for(let i=0;i<=n;i++){const q=path.at(a+(b-a)*i/n);d+=(i?'L':'M')+(q[0]+dx).toFixed(1)+' '+(q[1]+dy).toFixed(1)}return d};
-  spine[0].setAttribute('d',run(s-half+20*k,s+half-20*k,7*k,10*k));{const d=run(s-half+60*k,s+half-60*k,0,0);spine[1].setAttribute('d',d);spine[2].setAttribute('d',d)}
+  spine[0].setAttribute('d',run(s-half+20*k,s+half-20*k,4*k,6*k));{const d=run(s-half+60*k,s+half-60*k,0,0);spine[1].setAttribute('d',d);spine[2].setAttribute('d',d)}
   for(const c of list){const m=s+c.mid,[x1,y1]=path.at(m-c.len*.36),[x2,y2]=path.at(m+c.len*.36);c.e.style.transform=`translate(${(x1+x2)/2}px,${(y1+y2)/2}px) rotate(${Math.atan2(y2-y1,x2-x1)}rad)`}}}};
 
 /* ---- Timetable: each line runs a train every HEAD seconds, set by the clock. Trains speed up, slow down and dwell at each stop. ---- */
@@ -395,11 +411,11 @@ function layout(){
  const lw=big?16:mid?12:8;
  ['red','blue','gold'].forEach(f=>t.push(`<path d="${path[f].d}" fill="none" stroke="#006a50" stroke-width="${lw+(mid?10:5)}"/><path d="${path[f].d}" fill="none" stroke="${COL[f]}" stroke-width="${lw}"/>`));
  const ring=([x,y],f)=>`<circle cx="${x}" cy="${y}" r="${lw*.72}" fill="#12152f" stroke="${COL[f]}" stroke-width="${lw*.36}"/>`;
- const hub=P(cx,cy),go={Posters:'posters','Team 9477':'team-9477','Pigon Productions':'pigon','Photo diary':'diary',Marketing:'about'};
+ const hub=P(cx,cy),go={Posters:'posters','Team 9477':'team-9477','Pigon Productions':'pigon','Event photos':'events','Photo diary':'diary',Marketing:'about'};
  const link=(txt,h,[x,y])=>`<a href="#${go[txt]}">${h}<circle class="hit" cx="${x}" cy="${y}" r="${mid?26:20}"/></a>`;
  const name=([x,y],txt,s,dy=0,big2)=>link(txt,`<text x="${x+s*(lw+(mid?10:6))}" y="${y+6+dy}" text-anchor="${s>0?'start':'end'}"${big2?` style="font-weight:800;font-size:${mid?22:17}px"`:''}>${txt}</text>`,[x,y]);
- const stopAt=big?{gold:[P(C-4.3,3.3),P(C-11,9)],blue:[P(cx,2.7),P(cx+2.5,R-5.5)]}:{gold:[P(3.6,cy),P(C-2.7,cy)],blue:[P(3.6,T+1),P(cx,T+6.2)]};
-  if(big)t.push(name([stopAt.gold[0][0]+8,stopAt.gold[0][1]],'Posters',1,8),name(stopAt.gold[1],'Team 9477',1),name(stopAt.blue[0],'Pigon Productions',-1),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,31,1));
+ const stopAt=big?{gold:[P(C-4.3,3.3),P(C-11,9)],blue:[P(cx,2.7),P(cx+2.5,R-5.5),P(cx,Math.min(7.2,R-9.2))]}:{gold:[P(3.6,cy),P(C-2.7,cy)],blue:[P(3.6,T+1),P(cx,T+6.2)]};
+  if(big)t.push(name([stopAt.gold[0][0]+8,stopAt.gold[0][1]],'Posters',1,8),name(stopAt.gold[1],'Team 9477',1),name(stopAt.blue[0],'Pigon Productions',-1),name(stopAt.blue[1],'Photo diary',1),name(stopAt.blue[2],'Event photos',1),name(hub,'Marketing',1,31,1));
  else{const u=(p,s)=>link(s,`<text x="${p[0]}" y="${p[1]+(mid?34:25)}" text-anchor="middle">${s}</text>`,p);t.push(u(stopAt.gold[0],'Posters'),u(stopAt.gold[1],'Team 9477'),u(stopAt.blue[0],'Pigon Productions'),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,mid?-23:-18,1))}
  for(const f in stopAt)stopAt[f].forEach(p=>t.push(ring(p,f)));
  t.push(`<circle cx="${hub[0]}" cy="${hub[1]}" r="${lw*1.05}" fill="#fff" stroke="#12152f" stroke-width="${lw*.42}"/>`);
