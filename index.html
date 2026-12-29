@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rishith Chintala, marketing and photography portfolio</title>
-<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for Getty Images work, poster designs, Team 9477 branding, a photo diary that opens into a train car, experience and contact. Also known as a personal site or transit map portfolio.">
+<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with Getty Images work and a photo diary that opens into a train car, then poster designs, Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
 <meta name="description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship.">
 <link rel="canonical" href="https://120974.github.io/Portfolio-V2-Final/">
 <meta property="og:type" content="website"><meta property="og:title" content="Rishith Chintala"><meta property="og:description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship."><meta property="og:url" content="https://120974.github.io/Portfolio-V2-Final/"><meta property="og:image" content="https://120974.github.io/Portfolio-V2-Final/preview.png">
@@ -58,16 +58,23 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn{font:600 17px/1 "Inter Tight",Helvetica,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--white);color:var(--ink);text-decoration:none;cursor:pointer}
-.nextstop{display:flex;width:fit-content;align-items:center;gap:12px;margin-top:calc(var(--g)*.75);background:var(--ink);color:#fff;text-decoration:none;border-top:4px solid #fff;padding:12px 18px;font-weight:700;font-size:18px;line-height:1.3}.nextstop small{font-size:16px;font-weight:450;color:#cbd8ec}.nextstop svg{width:16px;height:18px;flex:none}.nextstop:hover{background:var(--navy)}.diary>.nextstop{margin-left:calc(var(--x0) + var(--g)*3)}
+.nextstop{display:flex;width:fit-content;align-items:center;gap:12px;margin-top:calc(var(--g)*.75);background:var(--ink);color:#fff;text-decoration:none;border-top:4px solid #fff;padding:12px 18px;font-weight:700;font-size:18px;line-height:1.3}.nextstop small{font-size:16px;font-weight:450;color:#cbd8ec}.nextstop svg{width:16px;height:18px;flex:none}.nextstop:hover{background:var(--navy)}
 .btn.y{background:var(--sun)}.btn:hover{background:var(--pale)}.btn.y:hover{background:#ffe199}.btn:active{transform:translateY(2px)}.btn:disabled{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80;background:var(--mat);cursor:default;transform:none}
 .stop{position:relative;padding-top:calc(var(--g)*5);--l:1;--r:1;padding-left:calc(var(--x0) + var(--g)*var(--l));padding-right:calc(var(--x0) + var(--g)*var(--r))}
-#getty{padding-top:calc(var(--g)*2);--l:2;--r:3}#posters{--l:2;--r:3}#team-9477{--l:4;--r:1}#diary{--l:3;--r:2}#about{--l:1;--r:4}#contact{--l:4;--r:1}
+#pigon{padding-top:calc(var(--g)*2);--l:2;--r:3}#posters{--l:2;--r:3}#team-9477{--l:4;--r:1}#about{--l:1;--r:4}#contact{--l:4;--r:1}
 .due{display:flex;flex-wrap:wrap;gap:2px 18px;width:fit-content;background:var(--ink);border-top:4px solid #fff;padding:7px 14px;font-weight:600;font-size:16px;line-height:1.5;margin:0 0 18px}.due span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.due i{width:13px;height:13px;border-radius:50%}.due b{color:var(--sun);font-weight:700;font-variant-numeric:tabular-nums;min-width:4.2em}
 .stop>h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;letter-spacing:-.03em;background:var(--mat);width:fit-content;padding-right:18px;min-height:calc(var(--g)*2);display:flex;align-items:center}
 .stop>.lead{background:var(--mat);width:fit-content;max-width:calc(var(--g)*14);padding:2px 14px 14px 0;font-size:19px;line-height:1.5}
 .paper{color:var(--ink);background:var(--white);box-shadow:12px 14px 0 var(--deep);padding:clamp(22px,3vw,44px);position:relative}
 .paper h3{font-size:22px;font-weight:700}
 .paper p{max-width:62ch}p{text-wrap:pretty}
+
+/* the brand and the two stops inside it */
+.brand{background:var(--ink);color:#fff;margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:calc(var(--g)*1.25);align-items:center}.brand p{font-size:clamp(20px,1.9vw,26px);line-height:1.4;font-weight:600}
+.ways{display:grid}.ways a{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;align-items:center;padding:15px 0;border-top:2px solid #ffffff59;text-decoration:none}.ways a:last-child{border-bottom:2px solid #ffffff59}
+.ways a::before{content:"";grid-row:1/3;width:30px;height:30px;border-radius:50%;border:8px solid #2f95ea;background:var(--ink)}.ways b{font-size:22px;line-height:1.25}.ways span{color:#cbd8ec}.ways a:hover b{text-decoration:underline;text-underline-offset:4px}
+.sub{padding-top:calc(var(--g)*1.5)}.sub>h3{font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.025em;background:var(--mat);width:fit-content;padding:8px 16px 8px 0}
+.sub>.lead{background:var(--mat);width:fit-content;padding:2px 14px 6px 0;font-size:19px;line-height:1.5}
 
 /* Getty */
 .getty{margin-top:14px}.getty .paper{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:calc(var(--g)*1.25);align-items:center}.getty .facts{margin:0}
@@ -106,9 +113,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .awards .paper:last-child{background:var(--white);color:var(--ink)}.awards .paper:last-child p{color:inherit}
 
 /* the photo train */
-.diary{padding-inline:0}
-.diary>h2,.diary>.lead,.diary>.due{margin-left:calc(var(--x0) + var(--g)*3)}
-.reel{position:relative;margin-left:calc(var(--x0) + var(--g)*3);margin-right:calc(var(--x0) + var(--g)*2);margin-top:var(--g);background:var(--deep);border:3px solid #fff;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.reel{position:relative;margin-top:14px;background:var(--deep);border:3px solid #fff;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .consist{--h:clamp(250px,30vw,370px);width:max-content;display:flex;align-items:center;padding:34px 90px 50px clamp(30px,5vw,70px);gap:26px;position:relative;
  background:linear-gradient(#cbd8ec,#cbd8ec) 0 26%/100% 6px no-repeat,linear-gradient(#cbd8ec,#cbd8ec) 0 70%/100% 6px no-repeat,repeating-linear-gradient(90deg,#fff 0 14px,transparent 0 44px) 0 50%/100% 72% no-repeat}
 .unit{flex:none;height:var(--h);position:relative;scroll-snap-align:center;filter:drop-shadow(12px 16px 0 #071c1a)}
@@ -121,7 +126,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .pane{position:absolute;inset:40px 15%;border:3px dashed #fff;display:grid;place-content:center;text-align:center;font-weight:700;font-size:21px;line-height:1.3;background:#2b3270}
 .pane small{display:block;font-weight:450;font-size:16px}
 .pane>span{translate:0 -22px}.pane:has(img){border:7px solid #fff;display:block}.pane img{width:100%;height:100%;object-fit:cover;display:block}
-.turn{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0 calc(var(--x0) + var(--g)*3)}
+.turn{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
 
 .enter{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:pointer;border-radius:12px}.enter span{position:absolute;left:50%;bottom:58px;translate:-50% 0;font:600 16px/1 "Inter Tight",Helvetica,Arial,sans-serif;background:var(--sun);color:var(--ink);padding:12px 18px;border-radius:6px;white-space:nowrap}.enter:hover span{background:#fff}.enter:focus-visible{outline-offset:-8px}
 .coach .pane{transition:border-color .15s}.coach:hover .pane{border-color:var(--sun)}
@@ -180,14 +185,13 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 .ticket b{font-size:26px;font-weight:800;letter-spacing:-.02em}.ticket dl{margin-top:10px}.ticket dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:5px 0;align-items:baseline}.ticket dt{font-size:15px}.ticket dd{font-weight:700;line-height:1.25}
 .end .big{display:grid;gap:8px;justify-items:start;margin-top:10px;font-size:clamp(19px,2.2vw,30px);font-weight:700;line-height:1.3}
 .end .big a{background:var(--mat);text-underline-offset:.16em;text-decoration-thickness:3px;overflow-wrap:anywhere;padding-block:6px}
-@media(min-width:1160px){.right>h2{margin-left:auto;padding:0 0 0 18px;justify-content:flex-end;text-align:right}.right>.due,.right>.nextstop{margin-left:auto}}
+@media(min-width:1160px){.right>h2{margin-left:auto;padding:0 0 0 18px;justify-content:flex-end;text-align:right}.right>.due,.right>.nextstop,.right .sub>h3,.right .sub>.lead{margin-left:auto}.right .sub>h3{padding:8px 0 8px 16px;text-align:right}.right .sub>.lead{padding:2px 0 6px 14px;text-align:right}}
 @media(max-width:1159px){
- .name{width:auto}.stop,#getty{padding-top:calc(var(--g)*3)}#posters,#diary,#about{padding-top:calc(var(--g)*4)}
- #getty,#posters,#team-9477,#diary,#about,#contact{--l:3;--r:.6}
- .diary,.stop.diary{padding-inline:0}.diary>h2,.diary>.lead,.diary>.due,.turn,.reel{margin-left:calc(var(--x0) + var(--g)*3)}.diary>.lead,.reel{margin-right:calc(var(--x0) + var(--g)*.6)}
+ .name{width:auto}.stop,#pigon{padding-top:calc(var(--g)*3)}#posters,#about{padding-top:calc(var(--g)*4)}
+ #pigon,#posters,#team-9477,#about,#contact{--l:3;--r:.6}
 }
 @media(max-width:899px){
- .getty .paper{grid-template-columns:minmax(0,1fr);gap:24px}
+ .getty .paper,.brand{grid-template-columns:minmax(0,1fr);gap:24px}
  .team,.awards,.last{grid-template-columns:minmax(0,1fr)}.awards{gap:18px}.bots{grid-template-columns:1fr 1fr;align-items:end;padding:12px 6px}.bots svg{width:min(88%,260px)}.tk{max-width:460px}
  nav div a::before{display:none}nav div a{padding:0 10px;font-size:15px}
  nav b{font-size:17px}nav{gap:10px}
@@ -203,8 +207,7 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
  .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.end .big{font-size:17px}.ticket>div{padding:20px 10px 20px 18px}.ticket dl div{grid-template-columns:1fr;gap:0}.ticket{grid-template-columns:minmax(0,1fr) 42px}.tk{filter:drop-shadow(7px 8px 0 var(--deep))}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
  #net text{font-size:15px;stroke-width:7px}#net .num text{font-size:10px}#net .deg{font-size:13px}
  .hero{padding-inline:calc(var(--x0) + 4px)}.name{box-shadow:7px 8px 0 var(--deep)}#board small{display:none}
- #getty,#posters,#team-9477,#diary,#about,#contact{--l:2.1;--r:.2}.due{font-size:15px;padding:6px 11px}
- .diary,.stop.diary{padding-inline:0}.diary>h2,.diary>.lead,.diary>.due,.turn,.reel,.diary>.nextstop{margin-left:calc(var(--x0) + var(--g)*2.1)}.reel{margin-right:calc(var(--x0) + var(--g)*.2)}
+ #pigon,#posters,#team-9477,#about,#contact{--l:2.1;--r:.2}.due{font-size:15px;padding:6px 11px}
  .paper{box-shadow:7px 8px 0 var(--deep)}
  .team,.awards,.kit,.steps{grid-template-columns:minmax(0,1fr)}
  .steps{row-gap:0;padding-left:22px}.steps li{padding:0 0 22px 44px}.steps li:last-child{padding-bottom:0}
@@ -219,23 +222,30 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <g id="fan"><circle r="9" fill="#12152f"/><circle r="7" fill="none" stroke="#4a5594" stroke-width="1.4"/><path d="M0-6V6M-6 0H6M-4.2-4.2 4.2 4.2M4.2-4.2-4.2 4.2" stroke="#4a5594" stroke-width="1.5"/><circle r="2.2" fill="#4a5594"/></g>
 <g id="botA"><path class="die" d="M818 418 1045 264 1080 270 1412 358 1437 364 1437 636 1487 652 1487 740 1287 889 818 775z"/><path fill="#2b56ad" stroke="#2b56ad" stroke-width="8" stroke-linejoin="round" d="M823 680 1040 545 1482 653 1287 792z"/><path fill="#8f9db6" d="M985 668 1090 575 1270 620 1180 712z"/><path fill="#a9b6cc" d="M914 362 929 358 945 366 945 646 914 640z"/><path fill="#93a1bb" d="M936 366 945 366 945 646 936 644z"/><path fill="#a9b6cc" d="M1043 269 1060 265 1077 273 1077 566 1043 560z"/><path fill="#93a1bb" d="M1068 273 1077 273 1077 566 1068 564z"/><path fill="#21304b" d="M1093 337 1110 331 1140 339 1140 520 1093 510z"/><path d="M1077 308L1404 381" stroke="#c1cadb" stroke-width="19"/><path fill="#ee5324" d="M898 640 1012 552 1030 556 1030 584 942 648z"/><path fill="#21304b" stroke="#21304b" stroke-width="6" stroke-linejoin="round" d="M940 572 976 548 1007 557 1007 660 940 640z"/><path fill="#21304b" stroke="#21304b" stroke-width="6" stroke-linejoin="round" d="M1030 545 1079 560 1079 612 1058 629 1030 620z"/><path fill="#21304b" d="M1305 466 1334 474 1334 520 1305 500z"/><path d="M1355 488L1372 492" stroke="#c1cadb" stroke-width="18"/><path fill="#ee5324" d="M1305 470v-52a21 23 0 0 1 42 0v46z"/><path fill="#ffa02b" d="M1367 498a22 23 0 0 1 36-18v38a22 23 0 0 1-36-20z"/><path fill="#21304b" d="M1060 443 1310 494Q1352 502 1352 550 1350 602 1316 612L1010 552Q1002 478 1060 443z"/><path fill="#374463" d="M1060 443 1310 494 1290 512 1036 460z"/><path fill="#21304b" d="M1226 575 1262 590 1262 680 1226 690z"/><path fill="#a9b6cc" d="M1404 364 1412 358 1436 363 1436 655 1404 674z"/><path fill="#93a1bb" d="M1427 362 1436 363 1436 655 1427 661z"/><path fill="#ee5324" stroke="#ee5324" stroke-width="4" stroke-linejoin="round" d="M1341 625 1366 638 1366 684 1341 688z"/><path fill="#21304b" stroke="#21304b" stroke-width="4" stroke-linejoin="round" d="M1370 636 1384 625 1402 634 1402 672 1370 690z"/><path fill="#a9b6cc" d="M1334 425 1358 430 1358 640 1334 650z"/><path fill="#ee5324" d="M1222 682 1300 632 1300 672 1240 722 1222 720z"/><path fill="#21304b" stroke="#21304b" stroke-width="4" stroke-linejoin="round" d="M1296 622 1340 614 1340 706 1272 752 1222 752 1222 722 1244 722 1296 676z"/><path fill="#3767c0" d="M860 672 1225 752 1225 790 860 720z"/><path fill="#3460b4" stroke="#3460b4" stroke-width="8" stroke-linejoin="round" d="M822 700 1287 796 1287 885 822 772z"/><path fill="#2a509f" stroke="#2a509f" stroke-width="8" stroke-linejoin="round" d="M1287 796 1483 656 1483 738 1287 885z"/><path fill="#4274cf" stroke="#4274cf" stroke-width="4" stroke-linejoin="round" d="M1226 756 1287 752 1474 645 1483 653 1287 795 1226 780z"/><path fill="#21304b" d="M880 633 1130 690Q1140 655 1180 650L1200 655V745L880 664Q866 690 876 706V790L860 782V758Q836 740 848 690 858 640 880 633z"/><path fill="#21304b" stroke="#21304b" stroke-width="4" stroke-linejoin="round" d="M866 704 1222 788 1222 842 866 762z"/><path fill="#ee5324" d="M866 712q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M904 722q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M942 731q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M980 741q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1018 750q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1056 760q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1094 770q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1132 779q3-9 16-7v58q-11 0-16-7z"/><path fill="#ee5324" d="M1170 789q3-9 16-7v58q-11 0-16-7z"/><path fill="#21304b" d="M1196 790 1221 790 1221 873 1198 860z"/><path d="M1200 536L1344 432" stroke="#a9b6cc" stroke-width="22"/><path d="M1344 432L1420 370" stroke="#a9b6cc" stroke-width="22"/><path d="M832 424L1046 278" stroke="#c1cadb" stroke-width="22"/><path d="M846 461L1190 543" stroke="#c1cadb" stroke-width="19"/><path fill="#a9b6cc" d="M818 420 832 416 847 424 847 703 818 697z"/><path fill="#93a1bb" d="M838 424 847 424 847 703 838 701z"/><path fill="#a9b6cc" d="M1271 486 1283 482 1296 474 1296 760 1271 754z"/><path fill="#93a1bb" d="M1287 474 1296 474 1296 760 1287 758z"/><path fill="#a9b6cc" d="M1185 530 1203 526 1222 534 1222 796 1185 790z"/><path fill="#93a1bb" d="M1213 534 1222 534 1222 796 1213 794z"/><text class="no" transform="matrix(.65 -.41 0 1 1354 814)">9477</text></g><g id="botB"><path class="die" d="M82 688 396 504 468 500 428 418 345 388 210 300 177 310 138 285 138 235 177 214 218 232 292 262 288 160 329 128 368 140 495 218 550 214 600 245 600 300 592 320 592 500 640 500 664 525 664 588 752 620 752 712 527 896 82 788z"/><path fill="#ee5324" stroke="#ee5324" stroke-width="8" stroke-linejoin="round" d="M87 690 398 508 747 621 527 794z"/><path fill="#7f2c20" d="M176 679 398 539 695 633 522 764z"/><path fill="#21304b" d="M262 698 423 574 655 642 522 764z"/><path fill="#8794ae" d="M423 553 535 587 535 606 423 574z"/><path fill="#a9b6cc" d="M386 544 398 538 423 545 423 744 386 736z"/><path fill="#21304b" d="M432 410 524 350 622 570 622 682 594 712 540 640z"/><path fill="#8d9ab3" d="M622 545 658 545 658 664 622 690z"/><path fill="#c1cadb" d="M622 545 648 545 648 672 622 690z"/><path fill="#ffa02b" d="M617 545v-22a23 23 0 0 1 46 0v22q-23 13-46 0z"/><path fill="#a9b6cc" d="M554 300 589 300 589 734 554 760z"/><path fill="#c1cadb" d="M554 300 580 300 580 740 554 760z"/><path fill="#96a4bd" stroke="#96a4bd" stroke-width="8" stroke-linejoin="round" d="M534 599 586 604 586 716 534 714z"/><path fill="#c1cadb" stroke="#c1cadb" stroke-width="6" stroke-linejoin="round" d="M534 599 553 601 553 718 534 714z"/><path fill="#ee5324" stroke="#ee5324" stroke-width="6" stroke-linejoin="round" d="M87 690 176 679 522 764 695 633 747 621 527 794z"/><path fill="#a52f1b" stroke="#a52f1b" stroke-width="8" stroke-linejoin="round" d="M86 692 527 798 527 892 86 785z"/><path fill="#8c2817" stroke="#8c2817" stroke-width="8" stroke-linejoin="round" d="M527 798 748 624 748 710 527 892z"/><path fill="#374463" d="M205 226 372 316Q392 326 412 317L440 299Q458 286 444 274L352 206 362 136 500 230Q529 262 529 330 520 414 428 415 388 413 350 388L205 293z"/><ellipse cx="426" cy="355" rx="36" ry="39" fill="#1a2740"/><path fill="#ee5324" d="M526 300 497 290Q486 284 486 262 486 214 520 212L548 220z"/><path fill="#21304b" d="M519 268Q521 226 550 223L586 234Q602 246 601 276 598 312 574 317L526 301Q518 292 519 268z"/><path fill="#21304b" d="M136 245a41 31 0 0 1 82 0v34a41 31 0 0 1-82 0z"/><path fill="#ee5324" d="M136 248q41 30 82 0v21q-41 30-82 0z"/><path fill="#21304b" d="M288 159a41 31 0 0 1 82 0v34a41 31 0 0 1-82 0z"/><path fill="#ee5324" d="M288 162q41 30 82 0v21q-41 30-82 0z"/><text class="no" transform="matrix(.82 .197 0 1 362 837)">9477</text></g>
 </defs></svg>
-<nav aria-label="Stops"><b><a href="#top">Rishith Chintala</a></b><div><a href="#getty">Getty Images</a><a href="#posters">Posters</a><a href="#team-9477">Team 9477</a><a href="#diary">Photo diary</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Stops"><b><a href="#top">Rishith Chintala</a></b><div><a href="#pigon">Pigon Productions</a><a href="#posters">Posters</a><a href="#team-9477">Team 9477</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 <main id="mat"><div id="grid"></div><svg id="net" role="group" aria-label="Subway map on a cutting mat. The blue photography line and the gold design line cross at a stop called Marketing, then split and cross the red portfolio line on bridges down the whole page."></svg><div id="cars" aria-hidden="true"></div>
 
 <section class="hero" id="top"><div class="name"><div><h1>Rishith Chintala</h1>
-<p>I'm a first-year marketing student at Georgia State. I shoot stock photography for Getty Images, and I led design and documentation for an award-winning robotics team.</p>
+<p>I'm a first-year marketing student at Georgia State. I run a photography brand called Pigon Productions, shoot stock for Getty Images, and led design and documentation for an award-winning robotics team.</p>
 <div id="board"><div>Pick a line, or scroll to ride the red one</div>
 <a href="#posters"><i style="background:#f7b81f"></i><b>Design<small>Posters, Team 9477</small></b><span id="due-gold" aria-hidden="true"></span></a>
-<a href="#getty"><i style="background:#2f95ea"></i><b>Photography<small>Getty Images, diary</small></b><span id="due-blue" aria-hidden="true"></span></a>
-<a href="#getty"><i style="background:#e8283c"></i><b>Portfolio<small>every stop</small></b><span>Start here</span></a></div>
-<div class="btns"><a class="btn y" href="#getty">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div></div></section>
+<a href="#pigon"><i style="background:#2f95ea"></i><b>Photography<small>Pigon Productions</small></b><span id="due-blue" aria-hidden="true"></span></a>
+<a href="#pigon"><i style="background:#e8283c"></i><b>Portfolio<small>every stop</small></b><span>Start here</span></a></div>
+<div class="btns"><a class="btn y" href="#pigon">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div></div></section>
 
-<section class="stop right" id="getty"><h2>Stock photography for Getty Images</h2><div class="due" aria-hidden="true"></div>
+<section class="stop right" id="pigon"><h2>Pigon Productions</h2><div class="due" aria-hidden="true"></div>
+<div class="paper brand"><p>Pigon Productions is my photography brand. It isn't a company, just the name behind the stock photos I shoot and the ones I take for fun.</p>
+<div class="ways"><a href="#getty"><b>Getty Images</b><span>Stock photos, on contract</span></a><a href="#diary"><b>Photo diary</b><span>Personal photos, on a train</span></a></div></div>
+<div class="sub" id="getty"><h3>Stock photos for Getty Images</h3>
 <div class="getty"><div class="paper"><div><p style="font-size:20px;line-height:1.45">A stock photo only works if someone needs it. Before I shoot, I look at visual trends and buyer demand, then choose subjects brands and agencies can use.</p><p style="margin-top:14px">Every image has to meet Getty's quality and licensing standards before it goes into the library.</p></div>
 <dl class="facts"><div><dt>Role</dt><dd>Contributing photographer</dd></div><div><dt>When</dt><dd>August 2025 to now</dd></div><div><dt>Shoots</dt><dd>Studio, travel, product</dd></div></dl></div>
 </div>
 <div class="slots" id="licensed"></div>
 <ul class="paper steps"><li><h3>Research</h3><p>Study trends and buyer demand to choose subjects.</p></li><li><h3>Shoot</h3><p>Plan the concept, then shoot it in studio or on location.</p></li><li><h3>Edit</h3><p>Finish the files in Lightroom and Photoshop.</p></li><li><h3>Get found</h3><p>Write the keywords and descriptions buyers search for.</p></li></ul>
+</div>
+<div class="sub" id="diary"><h3>Photo diary</h3><p class="lead">I'm a hobbyist too. Nobody asked for these and nobody's licensing them.</p>
+<div class="reel" id="reel" tabindex="0" role="group" aria-label="Personal photos on a train, scroll sideways"><div class="consist" id="consist"></div></div>
+<div class="turn"><button class="btn y" type="button" id="step">Step inside</button><button class="btn" type="button" id="prev">Previous car</button><button class="btn" type="button" id="next">Next car</button></div></div>
 </section>
 
 <section class="stop right" id="posters"><h2>Poster designs</h2><div class="due" aria-hidden="true"></div>
@@ -247,10 +257,6 @@ nav div a[aria-current]{color:var(--sun)}nav div a[aria-current]::before{backgro
 <div class="bots" role="img" aria-label="Paper cutouts of the two Team 9477 robots: a blue one with a clear frame, launcher drum and striped intake roller, and a red one with a two-pronged arm on a tall mast"><svg viewBox="796 242 716 672"><use href="#botA"/></svg><svg viewBox="60 104 716 816"><use href="#botB"/></svg></div></div>
 <div class="awards"><div class="paper"><h3>Industrial Design Award</h3><p>Won by the team, sponsored by General Motors.</p></div><div class="paper"><h3>Excellence in Engineering Award</h3><p>Won by the team.</p></div><div class="paper"><h3>Back as a mentor</h3><p>Since August 2026 I've helped about 40 students with design, documentation and team operations.</p></div></div>
 </section>
-
-<section class="stop left diary" id="diary"><h2>Photo diary</h2><div class="due" aria-hidden="true"></div><p class="lead">I'm a hobbyist too. Nobody asked for these and nobody's licensing them.</p>
-<div class="reel" id="reel" tabindex="0" role="group" aria-label="Personal photos on a train, scroll sideways"><div class="consist" id="consist"></div></div>
-<div class="turn"><button class="btn y" type="button" id="step">Step inside</button><button class="btn" type="button" id="prev">Previous car</button><button class="btn" type="button" id="next">Next car</button></div></section>
 
 <section class="stop right" id="about"><h2>Marketer, photographer, robot builder</h2><div class="due" aria-hidden="true"></div>
 <div class="paper about"><p class="intro" style="max-width:none">I'm studying for a B.B.A. in Marketing at Georgia State's J. Mack Robinson College of Business and expect to graduate in May 2030.</p>
@@ -384,9 +390,9 @@ function layout(){
  const P=(x,y,r=0)=>[X0+x*G,y*G,r*G];
  // Which lane each line uses beside each section. A line that does not stop at a section passes it on the far side.
  const E=(mid?W-26:W-12),px=v=>(v-X0)/G,[a1,a2,a3]=(mid?[24,54,84]:[12,31,50]).map(px),far=px(E);
- const lanes=big?{getty:{red:C-2,blue:C-1,gold:1},posters:{blue:1,red:C-2,gold:C-1},'team-9477':{blue:1,red:2,gold:3},diary:{blue:1,red:2,gold:C-1},about:{blue:C-3,red:C-2,gold:C-1},contact:{blue:1,red:2,gold:3}}
-  :{getty:{blue:a2,red:a3,gold:far},posters:{gold:a2,red:a3,blue:far},'team-9477':{gold:a2,red:a3,blue:far},diary:{blue:a2,red:a3,gold:far},about:{gold:a1,blue:a2,red:a3},contact:{gold:a1,blue:a2,red:a3}};
- const serves={getty:['blue','red'],posters:['gold','red'],'team-9477':['gold','red'],diary:['blue','red'],about:['blue','red','gold'],contact:['blue','red','gold']};
+ const lanes=big?{pigon:{red:C-2,blue:C-1,gold:1},posters:{blue:1,red:C-2,gold:C-1},'team-9477':{blue:1,red:2,gold:3},about:{blue:C-3,red:C-2,gold:C-1},contact:{blue:1,red:2,gold:3}}
+  :{pigon:{blue:a2,red:a3,gold:far},posters:{gold:a2,red:a3,blue:far},'team-9477':{gold:a2,red:a3,blue:far},about:{blue:a1,gold:a2,red:a3},contact:{blue:a1,gold:a2,red:a3}};
+ const serves={pigon:['blue','red'],posters:['gold','red'],'team-9477':['gold','red'],about:['blue','red','gold'],contact:['blue','red','gold']};
  let R,cx,cy,pts,T;
  if(big){R=rows+6;cx=C-7;cy=5;
   pts={red:[P(-14,R-3),P(C-2,R-3,3)],blue:[P(cx,-12),P(cx,R-8,3),P(C-1,R-2,3)],gold:[P(C-3,-12),P(C-3,2,3),P(C-6,5,1.6),P(C-9,5,2.4),P(C-11,7,2.4),P(C-11,R,3),P(1,R,3)]}}
@@ -394,9 +400,9 @@ function layout(){
   pts={red:[P(C+16,T+10),P(a3,T+10,2.5)],blue:[P(-16,T+1),P(cx,T+1,2.2),P(cx,T+8,2.2),P(a2,T+8,2.5)],gold:[P(-16,T+4),P(far,T+4,2.8)]}}
  hero.style.height=R*G+'px';secs.forEach(e=>e.style.height=Math.ceil(e.offsetHeight/G)*G+'px');
  // Between sections: [line, row it leaves on, row it arrives on, sideways nudge that keeps parallel lines evenly spaced]
- const moves=big?{posters:[['gold',1,4,0],['blue',1,4,0]],'team-9477':[['red',1,3,0],['gold',2,4,-.59]],diary:[['gold',1,3,0]],about:[['red',1,3,0],['blue',2,4,.59]],contact:[['blue',1,2,.59],['red',2,3,0],['gold',3,4,-.59]]}
-  :{posters:[['gold',1,3,0],['blue',1,3,0]],diary:[['gold',1,3,0],['blue',1,3,0]],about:[['gold',1.5,1.5,0]]};
- const bend=big?2:1.4,cross=[];let was=lanes.getty;
+ const moves=big?{posters:[['gold',1,4,0],['blue',1,4,0]],'team-9477':[['red',1,3,0],['gold',2,4,-.59]],about:[['gold',1,2,-.59],['red',2,3,0],['blue',3,4,.59]],contact:[['blue',1,2,.59],['red',2,3,0],['gold',3,4,-.59]]}
+  :{posters:[['gold',1,3,0],['blue',1,3,0]],about:[['blue',1.5,1.5,0]]};
+ const bend=big?2:1.4,cross=[];let was=lanes.pigon;
  secs.forEach(e=>{const y=e.offsetTop/G,now=lanes[e.id];(moves[e.id]||[]).forEach(([f,r1,r2,n])=>{const a=was[f],b=now[f],d=Math.sign(b-a),m=(a+b)/2+n,h=(r2-r1)/2;
    pts[f].push(P(a,y+r1,bend));if(h)pts[f].push(P(m-d*h,y+r1,Math.min(big?2.4:1.4,(r2-r1)*1.6)),P(m+d*h,y+r2,Math.min(big?2.4:1.4,(r2-r1)*1.6)));pts[f].push(P(b,y+r2,bend));
    if(f==='red')cross.push([e,P(a,y+r1-2.5)])});was=now});
@@ -432,7 +438,7 @@ function layout(){
  const tag=([x,y],f,txt,s)=>`<text x="${x}" y="${y+5}" text-anchor="${s>0?'start':'end'}" class="ln">${txt}</text>`;
  if(big)t.push(tag(P(C-2.5,1.5),'gold','Design line',1),tag(P(cx+.45,1.5),'blue','Photography line',1),tag(P(1,R-2.2),'red','Portfolio line',1));
  // transfer stops, one per section, shared by all three lines
- const heads=secs.map(e=>{const h=e.querySelector('h2');return{e,l:lanes[e.id],on:serves[e.id],y:(e.offsetTop+h.offsetTop+Math.min(h.offsetHeight,G*2)/2)/G}});
+ const heads=secs.flatMap(e=>[e,...e.querySelectorAll('.sub')].map(b=>{const h=b.firstElementChild,q=h.getBoundingClientRect(),m=mat.getBoundingClientRect().top;return{e:b,top:b.getBoundingClientRect().top-m,l:lanes[e.id],on:serves[e.id],y:(q.top-m+Math.min(q.height,G*2)/2)/G}}));
  heads.forEach(({l,y,on})=>{const q=on.map(f=>P(l[f],y)),xs=q.map(p=>p[0]);q.forEach((p,i)=>t.push(ring(p,on[i])));t.push(`<path d="M${Math.min(...xs)} ${q[0][1]}H${Math.max(...xs)}" stroke="#12152f" stroke-width="${lw*.42}"/>`)});
  net.innerHTML=t.join('');
  net.querySelectorAll('a').forEach(a=>{const b=a.firstChild.getBBox(),q=document.createElementNS(NS,'rect'),h=Math.max(b.height,mid?40:30);q.setAttribute('x',b.x-6);q.setAttribute('width',b.width+12);q.setAttribute('y',b.y+b.height/2-h/2);q.setAttribute('height',h);a.prepend(q)});
@@ -457,11 +463,11 @@ function layout(){
  const M=path.red,tr=makeTrain('red',k);main={path:M,tr,s:main?.s};
  // live arrival signs: one on the big board, one beside each section's station
  signs=services.map(s=>({s,p:path[s.f].near(...hub),el:$('#due-'+s.f)}));
- heads.forEach(h=>{const d=h.e.querySelector('.due'),on=services.filter(s=>h.on.includes(s.f));d.innerHTML=on.map(s=>`<span><i style="background:${COL[s.f]}"></i>${s.f==='gold'?'Design train':'Photography train'} <b></b></span>`).join('');on.forEach((s,i)=>signs.push({s,p:path[s.f].near(...P(h.l[s.f],h.y)),el:d.querySelectorAll('b')[i]}))});tick=-1;
+ heads.forEach(h=>{const d=h.e.querySelector('.due');if(!d)return;const on=services.filter(s=>h.on.includes(s.f));d.innerHTML=on.map(s=>`<span><i style="background:${COL[s.f]}"></i>${s.f==='gold'?'Design train':'Photography train'} <b></b></span>`).join('');on.forEach((s,i)=>signs.push({s,p:path[s.f].near(...P(h.l[s.f],h.y)),el:d.querySelectorAll('b')[i]}))});tick=-1;
  const s0=big?M.near(...P(6,R-3)):M.near(...P(C-(mid?6:4),T+10));
  // Each tab scrolls its section to a set spot, and at that exact scroll the red train is centred on the section's station.
  anchors=[[0,s0]];const NAV=59,half=LEN*k/2,end=NAV+H-vh,add=(y,s)=>anchors.push([Math.max(y,anchors.at(-1)[0]+1),s]);
- secs.forEach((e,i)=>{const {l,y}=heads[i],inside=y*G-e.offsetTop,drop=Math.max(70+inside,NAV+half+22),land=Math.min(NAV+y*G-drop,end);
+ heads.forEach(({e,l,y,top})=>{const inside=y*G-top,drop=Math.max(70+inside,NAV+half+22),land=Math.min(NAV+y*G-drop,end);
   e.style.scrollMarginTop=drop-inside+'px';const x=cross.find(c=>c[0]===e);if(x)add(land-420,M.near(...x[1]));add(land,M.near(...P(l.red,y)))});
  if(end>anchors.at(-1)[0]+1)add(end,anchors.at(-1)[1]+(end-anchors.at(-1)[0]));
  if(!started)main.s=still.matches?goal():goal()+(big?-W*.6:-W*.7);started=true;
