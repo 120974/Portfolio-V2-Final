@@ -4,18 +4,16 @@ A subway-themed portfolio on a green cutting mat. The whole site is one file, `i
 
 ## Adding photos and posters
 
-1. Put the picture files in a folder called `photos`. JPGs about 2000 pixels on the long side are plenty.
+1. Save each picture twice as WebP with the same file name: about 1800 pixels on the long side in `photos`, and about 900 pixels in `photos/small`. Remove the location data when you export.
 2. Open `index.html` and search for `const events=`. Every picture on the site comes from the three lists that start there:
-   - `events` is the event photos. Each event has a name, a date and its photos. The first photo is the big one.
-   - `posters` is the poster designs.
-   - `personal` is the photo diary. Each entry is one train car, and its photos show in that car's window.
-3. Put the file's path in `src` and say what the picture shows in `label`:
+   - `events` is the event photos. Each event has a name, a date and its photos. The first photo is the big one, and an event with one photo fills its box.
+   - `posters` is the posters and logos.
+   - `personal` is the photo diary. Each entry is one train car, and its photos show in that car's window. The first is also the car's cover.
+3. Add a line with the file name, without `.webp`, and what the picture shows:
 
    ```js
-   {src:'photos/homecoming-1.jpg',label:'Crowd at homecoming'}
+   photo('homecoming-crowd','Crowd at homecoming')
    ```
-
-You can add as many events, posters, cars and photos as you like. Any picture without a `src` shows an empty frame, and a frame turns into a photo as soon as it has one.
 
 ## Font
 
