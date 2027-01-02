@@ -224,7 +224,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 @media(max-width:759px){nav b{display:none}nav div{width:100%;justify-content:space-between}}
 @media(max-width:599px){
  body{font-size:16px}nav{padding:0 6px}nav div{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);padding-right:30px}nav div a{padding-inline:11px}
- .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.case>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.case .shot:first-child,.case:nth-child(even) .shot:first-child{grid-area:auto/1/auto/3;aspect-ratio:3/2}.shot{font-size:16px}.shot small{font-size:14px}
+ .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.case>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.case .shot:first-child,.case:nth-child(even) .shot:first-child{grid-area:auto/1/auto/3;aspect-ratio:3/2}.shot:last-child:nth-child(even){grid-column:1/3;aspect-ratio:2/1}.shot{font-size:16px}.shot small{font-size:14px}
  .wall{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bill{border-width:9px;outline-offset:-9px;font-size:17px;box-shadow:6px 7px 0 var(--deep)}.wall .bill:first-child:nth-last-child(odd){grid-column:1/-1}
  
  .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.out{padding:0 14px}.face{margin:0 6px;padding:18px 16px 20px}.contact{padding:13px 16px;gap:14px}.contact small{font-size:16px}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
@@ -249,7 +249,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 .contacts{margin-top:0;gap:calc(var(--g)*.5);align-content:start}.contact{min-height:calc(var(--g)*2);padding-block:8px}.contacts .nextstop,.end .contacts .nextstop{margin:calc(var(--g)*.5) 0 0}
 .booth{container-type:inline-size}
 @container (max-width:430px){.out{padding:0 14px}.ticket{--st:36px;--sp:14px}.ticket>div{padding-left:20px}.ticket dl div{grid-template-columns:70px minmax(0,1fr)}.face{margin:0 6px;padding:18px 16px 20px}}
-@media(min-width:1160px){.due{height:calc(var(--g) - 14px);padding-block:0;flex-wrap:nowrap;align-items:center}.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.case{height:var(--case,calc(var(--g)*12))}.case>div{min-height:0;grid-auto-rows:minmax(0,1fr)}.case .shot{aspect-ratio:auto}.case:not(:has(img)){height:calc(var(--g)*8)}
+@media(min-width:1160px){.due{height:calc(var(--g) - 14px);padding-block:0;flex-wrap:nowrap;align-items:center}.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.case{height:var(--case,calc(var(--g)*12))}.case:has(.shot:nth-child(4)){height:calc(var(--case,var(--g)*12) + var(--g)*6)}.case>div{min-height:0;grid-auto-rows:minmax(0,1fr)}.case .shot{aspect-ratio:auto}.case:not(:has(img)){height:calc(var(--g)*8)}
  .team .paper{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.bots{display:block}.bots svg{position:absolute;width:min(52%,calc(var(--g)*8))}.bots svg:first-child{left:0;top:0}.bots svg:last-child{right:0;bottom:0}}
 @container (max-width:350px){.ticket dl div{grid-template-columns:1fr;gap:0}}
 @media(max-width:899px){.last{gap:calc(var(--g)*.5)}.contacts{display:contents}.contacts .nextstop{order:3}.booth{margin-top:calc(var(--g)*.5)}}
@@ -325,14 +325,19 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 <dialog id="big" aria-label="Photo or design, enlarged"></dialog>
 <script>{
 /* ---- Photos: every picture on the site is listed here. Put the full picture in the photos folder and a smaller copy with the same name in photos/small ---- */
-const photo=(name,label)=>({src:`photos/${name}.webp`,small:`photos/small/${name}.webp`,label});
+const photo=(name,label,at)=>({src:`photos/${name}.webp`,small:`photos/small/${name}.webp`,label,at}); // at is optional: the part of the photo to keep when it is cropped, such as '50% 30%'
 const events=[ // one display per event: the first photo is the big one, and you can add as many events as you like
  {name:'Live show',when:'October 2026',photos:[
   photo('concert-stage','Two performers in front of a glowing purple screen'),
   photo('concert-crowd','Crowd with their hands up under red stage lights'),
   photo('concert-lights','Green and blue haze over the stage')]},
- {name:'DECA conference',when:'April 2025',photos:[
-  photo('deca-stage','Silhouettes of the audience in front of the DECA stage screen')]},
+ {name:'Ice skating at Avalon',when:'November 2025',photos:[
+  photo('ice-glide','Skater in a cap leaning into a turn beside the rink wall'),
+  photo('ice-portrait','Close portrait of the skater looking up','50% 30%'),
+  photo('ice-sprint','Skater speeding past the crowd at the rink wall'),
+  photo('ice-lights','Skater seen from behind, facing the lit shopfronts'),
+  photo('ice-watch','Skater turning to look back across the ice'),
+  photo('ice-rush','Skater bending low as others blur past')]},
  {name:'Night at the aquarium',when:'February 2026',photos:[
   photo('aquarium-dj','DJ deck glowing in front of a shark tank'),
   photo('aquarium-whale-shark','Whale shark above the reef'),
@@ -397,7 +402,7 @@ const personal=[ // one train car per theme. The window inside shows every photo
   photo('still-engine','Rusty engine in warm light')]}];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const pic=(p,big)=>p.src?`<img src="${big?p.src:p.small||p.src}"${!big&&p.small?` srcset="${p.small} 900w, ${p.src} 1800w" sizes="(max-width:899px) 90vw, 560px"`:''} alt="${p.label}" loading="lazy" decoding="async">`:`<span>${p.label}<small>Photo on its way</small></span>`;
+const pic=(p,big)=>p.src?`<img src="${big?p.src:p.small||p.src}"${!big&&p.small?` srcset="${p.small} 900w, ${p.src} 1800w" sizes="(max-width:899px) 90vw, 560px"`:''} alt="${p.label}" loading="lazy" decoding="async"${!big&&p.at?` style="object-position:${p.at}"`:''}>`:`<span>${p.label}<small>Photo on its way</small></span>`;
 $('#wall').style.setProperty('--n',posters.length%4?3:4);$('#wall').innerHTML=posters.map((p,i)=>p.src?`<button class="bill" type="button" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="bill"><span>${p.label}<small>Design on its way</small></span></div>`).join('');
 $('#cases').innerHTML=events.map((e,i)=>`<figure class="case" data-e="${i}"><figcaption><b>${e.name}</b><span>${e.when}</span></figcaption><div>${e.photos.map(p=>p.src?`<button class="shot" type="button" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="shot">${pic(p)}</div>`).join('')}</div></figure>`).join('');
 
