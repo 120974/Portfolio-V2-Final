@@ -90,29 +90,28 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 /* event photos sit in platform display cases */
 .case{margin:14px 0 0;background:var(--ink);box-shadow:12px 14px 0 var(--deep);border-top:6px solid #fff;padding:0 18px 18px}.case+.case{margin-top:var(--g)}
 .case figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px;padding:14px 2px}.case figcaption b{font-size:22px}.case figcaption span{color:#cbd8ec}
-.case>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.shot{appearance:none;font:700 20px/1.3 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;color:#fff;background:var(--navy);border:0;padding:8px;aspect-ratio:3/2;display:grid;place-content:center;text-align:center}.shot small{display:block;font-weight:450;font-size:16px}
-.shot:first-child{grid-area:1/1/3/3;aspect-ratio:auto}.case:nth-child(even) .shot:first-child{grid-area:1/2/3/4}
-.case .shot:only-child{grid-area:1/1/2/-1!important}@media(max-width:1159px){.case .shot:only-child{aspect-ratio:2/1!important}}.shot{position:relative;overflow:hidden}.shot:has(img){padding:0;display:block;cursor:zoom-in}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#cases{display:flex;flex-direction:column}.shots{--gap:calc(var(--g)*.5);display:grid;gap:var(--gap)}.row,.lead3{display:flex;gap:var(--gap);align-items:flex-start}.row .shot,.lead3>.shot{flex:var(--r) 1 0}.lead3>.shot{flex:1}.side{flex:none;width:calc((100% - var(--gap))*var(--a) - var(--gap)*var(--b));display:grid;gap:var(--gap)}.case:nth-child(even) .lead3{flex-direction:row-reverse}
+.shot{appearance:none;font:700 20px/1.3 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;color:#fff;background:var(--navy);border:0;padding:8px;min-width:0;aspect-ratio:var(--r,1.5);display:grid;place-content:center;text-align:center}.shot small{display:block;font-weight:450;font-size:16px}
+.shot{position:relative;overflow:hidden}.shot:has(img){padding:0;display:block;cursor:zoom-in}.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 .shot:not(:has(img)),.pane:not(:has(img)),.slide:not(:has(img)){--c:#ffffff8c;--i:14px;background:linear-gradient(var(--c) 0 0) var(--i) var(--i)/26px 2px,linear-gradient(var(--c) 0 0) var(--i) var(--i)/2px 26px,linear-gradient(var(--c) 0 0) calc(100% - var(--i)) var(--i)/26px 2px,linear-gradient(var(--c) 0 0) calc(100% - var(--i)) var(--i)/2px 26px,linear-gradient(var(--c) 0 0) var(--i) calc(100% - var(--i))/26px 2px,linear-gradient(var(--c) 0 0) var(--i) calc(100% - var(--i))/2px 26px,linear-gradient(var(--c) 0 0) calc(100% - var(--i)) calc(100% - var(--i))/26px 2px,linear-gradient(var(--c) 0 0) calc(100% - var(--i)) calc(100% - var(--i))/2px 26px,var(--tone,#2b3270);background-repeat:no-repeat}
 .shot:first-child,.slide:nth-child(3n+3),.coach:nth-child(3n+3) .pane{--tone:#1f4e86}.shot:nth-child(3n){--tone:#343c85}.slide:nth-child(3n+1){--tone:var(--navy)}
 /* posters hang in station ad frames */
 .wall{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--g);margin-top:14px}
-.bill{appearance:none;font:700 20px/1.3 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;color:#fff;aspect-ratio:4/5;padding:0;border:14px solid var(--ink);outline:3px solid #fff;outline-offset:-14px;border-radius:4px;background:var(--navy);box-shadow:10px 12px 0 var(--deep);display:grid;place-content:center;text-align:center;overflow:hidden}
-.bill small{display:block;font-weight:450;font-size:16px}.bill img{width:100%;height:100%;object-fit:cover;display:block}button.bill{cursor:zoom-in;display:block}
+.bill{appearance:none;font:700 20px/1.3 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;color:#fff;box-sizing:content-box;width:calc(100% - 28px);aspect-ratio:4/5;padding:0;border:14px solid var(--ink);outline:3px solid #fff;outline-offset:-14px;border-radius:4px;background:var(--navy);box-shadow:10px 12px 0 var(--deep);display:grid;place-content:center;text-align:center;overflow:hidden}
+.bill small{display:block;font-weight:450;font-size:16px}.bill img{width:100%;height:100%;object-fit:contain;display:block}button.bill{cursor:zoom-in;display:block;background:#fff}
 .bill:not(:has(img)){--s:#2b3270;--bars:linear-gradient(var(--s) 0 0) 36% 80%/72% 5% no-repeat,linear-gradient(var(--s) 0 0) 18% 88%/44% 3% no-repeat}
 .bill:nth-child(3n+1):not(:has(img)){background:var(--bars),radial-gradient(circle at 50% 36%,var(--s) 0 min(34%,130px),transparent min(34.4%,131px)),var(--navy)}
 .bill:nth-child(3n+2):not(:has(img)){background:var(--bars),repeating-linear-gradient(45deg,var(--s) 0 24px,transparent 24px 56px) 0 0/100% 68% no-repeat,var(--navy)}
 .bill:nth-child(3n):not(:has(img)){background:var(--bars),radial-gradient(circle at 0 0,var(--s) 0 70.5%,transparent 71%) 0 0/50% 34% no-repeat,radial-gradient(circle at 100% 100%,var(--s) 0 70.5%,transparent 71%) 100% 0/50% 34% no-repeat,radial-gradient(circle at 100% 0,var(--s) 0 70.5%,transparent 71%) 0 51.5%/50% 34% no-repeat,radial-gradient(circle at 0 100%,var(--s) 0 70.5%,transparent 71%) 100% 51.5%/50% 34% no-repeat,var(--navy)}
-#big{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden}#big::backdrop{background:#12152ff0}
+#big{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden}#big::backdrop{background:#fff}
 #big .slide{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:28px max(84px,7vw) 64px}#big .slide img{width:auto;height:auto;max-width:100%;max-height:100%}#big .dots{bottom:16px}
 @media(max-width:599px){#big .slide{padding:76px 12px 64px}#big .turnL,#big .turnR{top:auto;bottom:8px;translate:none}}
 
 /* rows of photos: scroll by touch or trackpad, pull with the mouse, arrows and dots */
-.roll{position:relative;display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;user-select:none;-webkit-user-select:none}.roll::-webkit-scrollbar{display:none}.roll:focus-visible{outline-offset:-6px}
+.roll{position:relative;display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x;cursor:grab;user-select:none;-webkit-user-select:none}.roll::-webkit-scrollbar{display:none}.roll:focus-visible{outline-color:var(--blue,#1f4e86);outline-offset:-6px}.turnL:focus-visible,.turnR:focus-visible,.dots button:focus-visible,#big .x:focus-visible{outline-color:#1f4e86}
 .slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-content:center;text-align:center;padding:0 64px}.slide:has(img){display:block;padding:0}.slide img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none}.slide small{display:block;font-weight:450;font-size:18px}
-.turnL,.turnR,.dots button{border:0;padding:0;cursor:pointer;display:grid;place-items:center}.turnL,.turnR{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);transition:background-color .22s ease,opacity .22s ease}.turnL{left:12px}.turnR{right:12px}.turnL svg{transform:scaleX(-1)}.turnL svg,.turnR svg{width:20px;height:20px}.turnL:hover,.turnR:hover{background:var(--sun)}.turnL:disabled,.turnR:disabled{opacity:0;pointer-events:none}
+.turnL,.turnR,.dots button{border:0;padding:0;cursor:pointer;display:grid;place-items:center}.turnL,.turnR{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;transition:background-color .22s ease,color .22s ease,opacity .22s ease}.turnL{left:12px}.turnR{right:12px}.turnL svg{transform:scaleX(-1)}.turnL svg,.turnR svg{width:20px;height:20px}.turnL:hover,.turnR:hover{background:var(--sun);color:var(--ink)}.turnL:disabled,.turnR:disabled{opacity:0;pointer-events:none}
 .dots{position:absolute;left:50%;bottom:8px;translate:-50% 0;display:flex;background:var(--ink);border-radius:18px;padding:0 6px}.dots button{width:28px;height:36px;background:none}.dots button::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;transition:background-color .22s ease,border-color .22s ease}.dots button[aria-current]::before{background:var(--sun);border-color:var(--sun)}
 
 /* 9477 */
@@ -142,10 +141,10 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 .coach svg:nth-of-type(1){left:0}.coach svg:nth-of-type(2){right:0;transform:scaleX(-1)}
 .pane{position:absolute;inset:40px 15%;display:grid;place-content:center;text-align:center;font-weight:700;font-size:21px;line-height:1.3;background:#2b3270}
 .pane small{display:block;font-weight:450;font-size:16px}
-.pane>span{translate:0 -22px}.pane:has(img){border:7px solid #fff;display:block}.pane img{width:100%;height:100%;object-fit:cover;display:block}
+.pane>span{translate:0 -22px}.pane:has(img){border:7px solid #fff;background:#fff;display:block}.pane img{width:100%;height:100%;object-fit:contain;display:block}
 .turn{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
 
-.enter{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:pointer;border-radius:12px}.enter span{position:absolute;left:50%;bottom:58px;translate:-50% 0;font:600 16px/1 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;background:var(--sun);color:var(--ink);padding:12px 18px;border-radius:6px;white-space:nowrap}.enter b{position:absolute;left:50%;top:40px;translate:-50% 0;font:650 18px/1 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;background:var(--ink);color:var(--sun);padding:13px 20px 14px;border-radius:0 0 6px 6px;white-space:nowrap}.enter:hover span{background:#fff}.enter:focus-visible{outline-offset:-8px}
+.enter{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:pointer;border-radius:12px}.enter span{position:absolute;left:50%;bottom:5px;translate:-50% 0;font:600 16px/1 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;background:var(--sun);color:var(--ink);padding:12px 18px;border-radius:6px;white-space:nowrap}.enter b{position:absolute;left:50%;top:1px;translate:-50% 0;font:650 18px/1 "Inter Tight","Tight stand-in",Helvetica,Arial,sans-serif;background:var(--ink);color:var(--sun);padding:13px 20px 14px;border-radius:6px;white-space:nowrap}.enter:hover span{background:#fff}.enter:focus-visible{outline-offset:-8px}
 .coach:hover .pane{--c:var(--sun)}.coach .pane:has(img){transition:border-color .22s ease}.coach:hover .pane:has(img){border-color:var(--sun)}
 
 /* inside a train car */
@@ -168,7 +167,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 .glass::before{content:"";position:absolute;inset:0 -260px 0 0;background:repeating-linear-gradient(90deg,#5e86a8 0 18px,transparent 0 130px,#8fb4cf 0 170px,transparent 0 260px);animation:pass 1.5s linear infinite}
 @keyframes pass{to{transform:translateX(-260px)}}
 .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 28%,#ffffff6b 28% 40%,transparent 40% 46%,#ffffff6b 46% 52%,transparent 52%)}
-.view{left:var(--wx);right:5vw;top:15%;height:53%;border:9px solid #fff;outline:4px solid var(--ink);border-radius:20px;background:var(--navy);color:#fff;overflow:hidden;font-weight:700;font-size:clamp(22px,2.6vw,36px);line-height:1.25}
+.view{left:var(--wx);right:5vw;top:15%;height:53%;border:9px solid #fff;outline:4px solid var(--ink);border-radius:20px;background:#fff;color:#fff;overflow:hidden;font-weight:700;font-size:clamp(22px,2.6vw,36px);line-height:1.25}
 .slim{display:none}
 .pole{top:0;bottom:5%;width:14px;background:linear-gradient(90deg,#fff 0 5px,#aab3c6 5px);left:calc(5vw + var(--door) + 2.5vw - 7px)}
 .led{position:absolute;z-index:2;left:50%;top:0;translate:-50% 0;background:var(--ink);color:var(--sun);font-weight:700;font-size:19px;padding:12px 24px;border-radius:0 0 10px 10px;white-space:nowrap}
@@ -224,7 +223,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 @media(max-width:759px){nav b{display:none}nav div{width:100%;justify-content:space-between}}
 @media(max-width:599px){
  body{font-size:16px}nav{padding:0 6px}nav div{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);padding-right:30px}nav div a{padding-inline:11px}
- .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.case>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.case .shot:first-child,.case:nth-child(even) .shot:first-child{grid-area:auto/1/auto/3;aspect-ratio:3/2}.shot:last-child:nth-child(even){grid-column:1/3;aspect-ratio:2/1}.shot{font-size:16px}.shot small{font-size:14px}
+ .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.shots{display:flex;flex-wrap:wrap}.row,.lead3,.side{display:contents}.shots .shot{flex:var(--r) 1 calc(var(--r)*17.5vw)}.shots .lead3>.shot{flex-basis:100%}.shot{font-size:16px}.shot small{font-size:14px}
  .wall{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bill{border-width:9px;outline-offset:-9px;font-size:17px;box-shadow:6px 7px 0 var(--deep)}.wall .bill:first-child:nth-last-child(odd){grid-column:1/-1}
  
  .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.out{padding:0 14px}.face{margin:0 6px;padding:18px 16px 20px}.contact{padding:13px 16px;gap:14px}.contact small{font-size:16px}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
@@ -244,12 +243,12 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 .awards,.case+.case,.nextstop{margin-top:var(--g)}.turn{margin-top:calc(var(--g)*.5)}
 .nextstop{height:calc(var(--g)*2);padding-block:0;margin-bottom:var(--g)}
 .about{display:flex;flex-direction:column}.about .kit{flex:1}
-.case{display:flex;flex-direction:column;padding:0 calc(var(--g)*.5) calc(var(--g)*.5)}.case figcaption{min-height:calc(var(--g)*1.5 - 6px);align-items:center;padding:8px 0}.case>div{flex:1;gap:calc(var(--g)*.5);grid-auto-rows:1fr}.case .shot{align-self:stretch;justify-self:stretch}
+.case{display:flex;flex-direction:column;padding:0 calc(var(--g)*.5) calc(var(--g)*.5)}.case figcaption{min-height:calc(var(--g)*1.5 - 6px);align-items:center;padding:8px 0}
 .consist{--h:calc(var(--g)*8);padding-block:calc(var(--g) - 3px)}
 .contacts{margin-top:0;gap:calc(var(--g)*.5);align-content:start}.contact{min-height:calc(var(--g)*2);padding-block:8px}.contacts .nextstop,.end .contacts .nextstop{margin:calc(var(--g)*.5) 0 0}
 .booth{container-type:inline-size}
 @container (max-width:430px){.out{padding:0 14px}.ticket{--st:36px;--sp:14px}.ticket>div{padding-left:20px}.ticket dl div{grid-template-columns:70px minmax(0,1fr)}.face{margin:0 6px;padding:18px 16px 20px}}
-@media(min-width:1160px){.due{height:calc(var(--g) - 14px);padding-block:0;flex-wrap:nowrap;align-items:center}.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}.case{height:var(--case,calc(var(--g)*12))}.case:has(.shot:nth-child(4)){height:calc(var(--case,var(--g)*12) + var(--g)*6)}.case>div{min-height:0;grid-auto-rows:minmax(0,1fr)}.case .shot{aspect-ratio:auto}.case:not(:has(img)){height:calc(var(--g)*8)}
+@media(min-width:1160px){.due{height:calc(var(--g) - 14px);padding-block:0;flex-wrap:nowrap;align-items:center}.nextstop{height:calc(var(--g)*1.5);margin-bottom:calc(var(--g)*.5)}
  .team .paper{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.bots{display:block}.bots svg{position:absolute;width:min(52%,calc(var(--g)*8))}.bots svg:first-child{left:0;top:0}.bots svg:last-child{right:0;bottom:0}}
 @container (max-width:350px){.ticket dl div{grid-template-columns:1fr;gap:0}}
 @media(max-width:899px){.last{gap:calc(var(--g)*.5)}.contacts{display:contents}.contacts .nextstop{order:3}.booth{margin-top:calc(var(--g)*.5)}}
@@ -325,19 +324,19 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 <dialog id="big" aria-label="Photo or design, enlarged"></dialog>
 <script>{
 /* ---- Photos: every picture on the site is listed here. Put the full picture in the photos folder and a smaller copy with the same name in photos/small ---- */
-const photo=(name,label,at)=>({src:`photos/${name}.webp`,small:`photos/small/${name}.webp`,label,at}); // at is optional: the part of the photo to keep when it is cropped, such as '50% 30%'
+const photo=(name,label,shape=1.5)=>({src:`photos/${name}.webp`,small:`photos/small/${name}.webp`,label,shape}); // shape is width divided by height, so event photos are laid out without cropping. Leave it out for a normal 3:2 photo; if it is wrong the page corrects it
 const events=[ // one display per event: the first photo is the big one, and you can add as many events as you like
  {name:'Live show',when:'October 2026',photos:[
   photo('concert-stage','Two performers in front of a glowing purple screen'),
   photo('concert-crowd','Crowd with their hands up under red stage lights'),
   photo('concert-lights','Green and blue haze over the stage')]},
  {name:'Ice skating at Avalon',when:'November 2025',photos:[
-  photo('ice-glide','Skater in a cap leaning into a turn beside the rink wall'),
-  photo('ice-portrait','Close portrait of the skater looking up','50% 30%'),
+  photo('ice-glide','Skater in a cap leaning into a turn beside the rink wall',1.777),
+  photo('ice-portrait','Close portrait of the skater looking up',0.75),
   photo('ice-sprint','Skater speeding past the crowd at the rink wall'),
   photo('ice-lights','Skater seen from behind, facing the lit shopfronts'),
   photo('ice-watch','Skater turning to look back across the ice'),
-  photo('ice-rush','Skater bending low as others blur past')]},
+  photo('ice-rush','Skater bending low as others blur past',1.777)]},
  {name:'Night at the aquarium',when:'February 2026',photos:[
   photo('aquarium-dj','DJ deck glowing in front of a shark tank'),
   photo('aquarium-whale-shark','Whale shark above the reef'),
@@ -402,9 +401,16 @@ const personal=[ // one train car per theme. The window inside shows every photo
   photo('still-engine','Rusty engine in warm light')]}];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const pic=(p,big)=>p.src?`<img src="${big?p.src:p.small||p.src}"${!big&&p.small?` srcset="${p.small} 900w, ${p.src} 1800w" sizes="(max-width:899px) 90vw, 560px"`:''} alt="${p.label}" loading="lazy" decoding="async"${!big&&p.at?` style="object-position:${p.at}"`:''}>`:`<span>${p.label}<small>Photo on its way</small></span>`;
+const pic=(p,big)=>p.src?`<img src="${big?p.src:p.small||p.src}"${!big&&p.small?` srcset="${p.small} 900w, ${p.src} 1800w" sizes="(max-width:899px) 90vw, 560px"`:''} alt="${p.label}" loading="lazy" decoding="async">`:`<span>${p.label}<small>Photo on its way</small></span>`;
 $('#wall').style.setProperty('--n',posters.length%4?3:4);$('#wall').innerHTML=posters.map((p,i)=>p.src?`<button class="bill" type="button" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="bill"><span>${p.label}<small>Design on its way</small></span></div>`).join('');
-$('#cases').innerHTML=events.map((e,i)=>`<figure class="case" data-e="${i}"><figcaption><b>${e.name}</b><span>${e.when}</span></figcaption><div>${e.photos.map(p=>p.src?`<button class="shot" type="button" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="shot">${pic(p)}</div>`).join('')}</div></figure>`).join('');
+$('#cases').innerHTML=events.map((e,i)=>`<figure class="case" data-e="${i}"><figcaption><b>${e.name}</b><span>${e.when}</span></figcaption><div class="shots"></div></figure>`).join('');
+// Every photo keeps its own shape. A big photo and the two beside it end at the same height, and so does every photo in a row.
+const shape=p=>p.shape||1.5,shot=p=>p.src?`<button class="shot" type="button" style="--r:${shape(p)}" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="shot" style="--r:${shape(p)}">${pic(p)}</div>`;
+const hang=(box,list)=>{const row=l=>`<div class="row">${l.map(shot).join('')}</div>`,[a,b,c,...rest]=list;let html=row(list);
+ if(c){const k=shape(a)*(1/shape(b)+1/shape(c))+1;html=`<div class="lead3" style="--a:${1/k};--b:${shape(a)/k}">${shot(a)}<div class="side">${shot(b)}${shot(c)}</div></div>`;
+  for(let n=Math.ceil(rest.length/3);n;n--)html+=row(rest.splice(0,Math.ceil(rest.length/n)))}
+ box.innerHTML=html;box.querySelectorAll('img').forEach((m,i)=>m.addEventListener('load',()=>{const p=list.filter(q=>q.src)[i],s=m.naturalWidth/m.naturalHeight;if(Math.abs(s/shape(p)-1)>.01){p.shape=s;hang(box,list);layout()}},{once:true}))};
+$$('.shots').forEach((b,i)=>hang(b,events[i].photos));
 
 
 /* ---- Train drawings, seen from above, 40 units wide. Every train is cab, three cars, cab. ---- */
@@ -461,7 +467,7 @@ const browse=(box,seen)=>{const roll=box.querySelector('.roll'),n=roll.children.
 // Event photos and posters open large, together with the rest of their set
 {const big=$('#big');let set;
  document.addEventListener('click',e=>{const b=e.target.closest('button.bill,button.shot');if(!b)return;const event=events[b.closest('.case')?.dataset.e],list=(event?event.photos:posters).filter(p=>p.src);
-  big.innerHTML=album(list,event?`Photos: ${event.name}`:'Designs')+`<button class="x" type="button" aria-label="Close">${$('#shut').innerHTML}</button>`;big.showModal();set=browse(big);set.put([...b.parentNode.querySelectorAll('button')].indexOf(b));big.querySelector('.roll').focus({preventScroll:true})});
+  big.innerHTML=album(list,event?`Photos: ${event.name}`:'Designs')+`<button class="x" type="button" aria-label="Close">${$('#shut').innerHTML}</button>`;big.showModal();set=browse(big);set.put([...b.closest('.case,.wall').querySelectorAll('button')].indexOf(b));big.querySelector('.roll').focus({preventScroll:true})});
  big.addEventListener('click',e=>{if(e.target.closest('.x')||!e.target.closest('button,img'))big.close()});big.onkeydown=e=>arrows(e,set)}
 
 /* ---- Inside the train: the camera moves from a car's photo to the same photo in the window, and back the same way ---- */
@@ -547,7 +553,7 @@ function layout(){
  const hero=$('#top'),secs=$$('.stop');[hero,...secs].forEach(e=>e.style.height='');
  // The sign fills the space between the red line and the gold line, then its text grows until it is full.
  const sign=hero.querySelector('.name'),scale=u=>{sign.style.setProperty('--u',u+'px');return sign.offsetHeight};sign.style.height='';let rows=0;
- root.style.setProperty('--sign',(C-14)*G+'px');root.style.setProperty('--case',Math.max(12,Math.min(16,Math.round((C-5)/2)))*G+'px');
+ root.style.setProperty('--sign',(C-14)*G+'px');
  if(big){rows=Math.max(9,Math.min(20,Math.floor((vh-59)/G)-5));const room=Math.max(9,Math.floor((vh-63)/G)-2);let u=.96;while(u>.91&&scale(u)>room*G)u-=.02;while(scale(u)>rows*G)rows++;let lo=0,hi=Math.ceil((2.4-u)/.02);while(lo<hi){const m=lo+hi+1>>1;scale(u+m*.02)<=rows*G?lo=m:hi=m-1}scale(u+lo*.02);sign.style.height=rows*G+'px'}
  else{const least=mid?1:.95;let u=Math.max(least,Math.min(1.6,sign.offsetWidth/500));while(u>least&&scale(u)>vh-59-G*3.5)u-=.04;scale(Math.max(least,u))}
  const top0=mat.getBoundingClientRect().top,nameRows=Math.ceil((sign.getBoundingClientRect().bottom-top0)/G);
@@ -564,10 +570,10 @@ function layout(){
  else{T=nameRows+1;R=T+9;cx=Math.round(C*(mid?.56:.5));cy=T+4;
   pts={red:[P(a2,-12)],blue:[P(C+16,T+1),P(cx,T+1,2.2),P(cx,T+8,2.2),P(a3,T+8,2.5)],gold:[P(-16,T+4),P(far,T+4,2.8)]}}
  {const up=(e,air=0)=>{const h=e.getBoundingClientRect().height;return Math.ceil((h+air)/G-.02)*G-h};
-  const list=$$('.stop>h2,.sub>h3,.brand,.team,.awards,.about,.case,.wall,.turn,.last');list.forEach(e=>e.style.minHeight='');
-  const airy=$$('.stop>.due,.stop>.lead,.sub>.lead');airy.forEach(e=>e.style.marginBottom='');
+  const list=$$('.stop>h2,.sub>h3,.brand,.team,.awards,.about,.wall,.turn,.last');list.forEach(e=>e.style.minHeight='');
+  const airy=$$('.stop>.due,.stop>.lead,.sub>.lead,.case');airy.forEach(e=>e.style.marginBottom='');
   list.map(e=>[e,up(e)]).forEach(([e,d])=>{if(d>.5)e.style.minHeight=e.getBoundingClientRect().height+d+'px'});
-  airy.map(e=>[e,up(e,e.matches('.due')?14:6)]).forEach(([e,d])=>e.style.marginBottom=d+'px')}
+  airy.map(e=>[e,up(e,e.matches('.due')?14:e.matches('.case')?0:6)]).forEach(([e,d])=>e.style.marginBottom=d+'px')}
  hero.style.height=R*G+'px';secs.forEach(e=>e.style.height=Math.ceil(e.offsetHeight/G)*G+'px');
  // Between sections: [line, row it leaves on, row it arrives on, sideways nudge that keeps parallel lines evenly spaced]
  const moves=big?{posters:[['red',1,3,0]],'team-9477':[['red',1,3,0],['gold',2,4,-.59]],about:[['gold',1,2,-.59],['red',2,3,0],['blue',3,4,.59]],contact:[['blue',1,2,.59],['red',2,3,0],['gold',3,4,-.59]]}
