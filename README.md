@@ -6,7 +6,7 @@ A subway-themed portfolio on a green cutting mat. The whole site is one file, `i
 
 1. Save each picture twice as WebP with the same file name: about 1800 pixels on the long side in `photos`, and about 900 pixels in `photos/small`. Remove the location data when you export.
 2. Open `index.html` and search for `const events=`. Every picture on the site comes from the three lists that start there:
-   - `events` is the event photos. Each event has a name, a date and its photos. The first photo is the big one, and an event with one or two photos gets a single row.
+   - `events` is the events and photo shoots. Each event has a name, a date and its photos. The first photo is the big one, and an event with one or two photos gets a single row.
    - `posters` is the Designs section, with posters and logos.
    - `personal` is the photo diary. Each entry is one train car with its own theme, and its photos show in that car's window. The first is also the car's cover.
 3. Add a line with the file name, without `.webp`, and what the picture shows:

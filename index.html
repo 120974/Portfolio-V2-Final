@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rishith Chintala, marketing and photography portfolio</title>
-<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with event photos and a photo diary sorted by theme, whose train cars open up to a window that flips through the photos, then designs (posters and a logo), Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
+<meta name="claude:search" content="A subway-themed portfolio website for Rishith Chintala, a marketing student, photographer and designer. The whole page is a green cutting mat with red, gold and blue subway lines running unbroken from top to bottom. Top-down trains run on a timetable, and one follows the visitor down the page past stops for the photography brand Pigon Productions, with events, photo shoots and a photo diary sorted by theme, whose train cars open up to a window that flips through the photos, then designs (posters and a logo), Team 9477 branding, experience and contact. Also known as a personal site or transit map portfolio.">
 <meta name="theme-color" content="#12152f">
 <meta name="description" content="Marketing student, photographer and designer in Atlanta, looking for a spring or summer 2027 marketing internship.">
 <link rel="canonical" href="https://120974.github.io/Portfolio-V2-Final/">
@@ -223,7 +223,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 @media(max-width:759px){nav b{display:none}nav div{width:100%;justify-content:space-between}}
 @media(max-width:599px){
  body{font-size:16px}nav{padding:0 6px}nav div{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 44px),#0003);padding-right:30px}nav div a{padding-inline:11px}
- .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.shots{display:flex;flex-wrap:wrap}.row,.lead3,.side{display:contents}.shots .shot{flex:var(--r) 1 calc(var(--r)*17.5vw)}.shots .lead3>.shot{flex-basis:100%}.shot{font-size:16px}.shot small{font-size:14px}
+ .case{padding:0 10px 10px;box-shadow:7px 8px 0 var(--deep)}.shots{display:flex;flex-wrap:wrap}.row,.lead3,.side{display:contents}.shots .shot{flex:var(--r) 1 calc(var(--r)*17.5vw)}.shots>:first-child>.shot:first-child{flex-basis:100%}.shot{font-size:16px}.shot small{font-size:14px}
  .wall{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.bill{border-width:9px;outline-offset:-9px;font-size:17px;box-shadow:6px 7px 0 var(--deep)}.wall .bill:first-child:nth-last-child(odd){grid-column:1/-1}
  
  .consist{--h:210px;padding-left:18px}.pane{font-size:18px}.out{padding:0 14px}.face{margin:0 6px;padding:18px 16px 20px}.contact{padding:13px 16px;gap:14px}.contact small{font-size:16px}.facts div{grid-template-columns:58px minmax(0,1fr);gap:10px}.facts dd{font-size:17px}
@@ -287,7 +287,7 @@ nav div::before,#done{content:"";position:absolute;left:var(--a,0);width:var(--w
 <section class="stop left" id="pigon"><h2>Pigon Productions</h2><div class="due" aria-hidden="true"></div>
 <div class="paper brand"><div><p>Pigon Productions is my photography brand, the name behind every photo I take.</p><p class="more">I plan the shoot, take the photos and edit them myself, whether it's an event, a product or a trip.</p></div>
 <dl class="facts"><div><dt>Shoots</dt><dd>Events, studio, travel, product</dd></div><div><dt>Camera</dt><dd>Sony a6700</dd></div><div><dt>Editing</dt><dd>Lightroom, Photoshop</dd></div><div><dt>Base</dt><dd>Atlanta</dd></div></dl></div>
-<div class="sub" id="events"><h3>Event photos</h3><div id="cases"></div></div>
+<div class="sub" id="events"><h3>Events and shoots</h3><div id="cases"></div></div>
 <div class="sub" id="diary"><h3>Photo diary</h3><p class="lead">The photos I take for fun, sorted by theme. Pick a car, step inside and look through the window.</p>
 <div class="reel" id="reel" tabindex="0" role="group" aria-label="Personal photos on a train, scroll sideways"><div class="consist" id="consist"></div></div>
 <div class="turn"><button class="btn" type="button" id="prev">Previous car</button><button class="btn y" type="button" id="next">Next car</button></div></div>
@@ -337,10 +337,11 @@ const events=[ // one display per event: the first photo is the big one, and you
   photo('ice-lights','Skater seen from behind, facing the lit shopfronts'),
   photo('ice-watch','Skater turning to look back across the ice'),
   photo('ice-rush','Skater bending low as others blur past',1.777)]},
- {name:'Christmas at Magic Kingdom',when:'December 2026',photos:[
-  photo('christmas-fireworks','Fireworks bursting behind the castle'),
-  photo('christmas-parade','Pluto waving from a parade float covered in lights'),
-  photo('christmas-santa','Santa waving from his sleigh in the parade')]}];
+ {name:'Golden retriever portraits',when:'November 2026',photos:[
+  photo('dog-close','Close portrait of a golden retriever looking down'),
+  photo('dog-front','Golden retriever looking straight at the camera',0.667),
+  photo('dog-standing','Golden retriever standing on a garden step, smiling',0.667),
+  photo('dog-profile','Golden retriever in profile in front of autumn leaves',0.667)]}];
 const posters=[
  photo('poster-anthesis','Anthesis, a lotus poster with Japanese flower myths'),
  photo('poster-ascension','Ascension, a giant robot poster with Greek myths about flight'),
@@ -403,7 +404,7 @@ $('#cases').innerHTML=events.map((e,i)=>`<figure class="case" data-e="${i}"><fig
 // Every photo keeps its own shape. A big photo and the two beside it end at the same height, and so does every photo in a row.
 const shape=p=>p.shape||1.5,shot=p=>p.src?`<button class="shot" type="button" style="--r:${shape(p)}" aria-label="Enlarge ${p.label}">${pic(p)}</button>`:`<div class="shot" style="--r:${shape(p)}">${pic(p)}</div>`;
 const hang=(box,list)=>{const row=l=>`<div class="row">${l.map(shot).join('')}</div>`,[a,b,c,...rest]=list;let html=row(list);
- if(c){const k=shape(a)*(1/shape(b)+1/shape(c))+1;html=`<div class="lead3" style="--a:${1/k};--b:${shape(a)/k}">${shot(a)}<div class="side">${shot(b)}${shot(c)}</div></div>`;
+ if(list.length===4){if(list.reduce((s,p)=>s+shape(p),0)>4)html=row([a,b])+row([c,...rest])}else if(c){const k=shape(a)*(1/shape(b)+1/shape(c))+1;html=`<div class="lead3" style="--a:${1/k};--b:${shape(a)/k}">${shot(a)}<div class="side">${shot(b)}${shot(c)}</div></div>`;
   for(let n=Math.ceil(rest.length/3);n;n--)html+=row(rest.splice(0,Math.ceil(rest.length/n)))}
  box.innerHTML=html;box.querySelectorAll('img').forEach((m,i)=>m.addEventListener('load',()=>{const p=list.filter(q=>q.src)[i],s=m.naturalWidth/m.naturalHeight;if(Math.abs(s/shape(p)-1)>.01){p.shape=s;hang(box,list);layout()}},{once:true}))};
 $$('.shots').forEach((b,i)=>hang(b,events[i].photos));
@@ -603,11 +604,11 @@ function layout(){
  const lw=big?16:mid?12:8;
  ['red','blue','gold'].forEach(f=>t.push(`<path d="${path[f].d}" fill="none" stroke="#006a50" stroke-width="${lw+(mid?10:5)}"/><path d="${path[f].d}" fill="none" stroke="${COL[f]}" stroke-width="${lw}"/>`));
  const ring=([x,y],f)=>`<circle cx="${x}" cy="${y}" r="${lw*.72}" fill="#12152f" stroke="${COL[f]}" stroke-width="${lw*.36}"/>`;
- const hub=P(cx,cy),go={Designs:'posters','Team 9477':'team-9477','Pigon Productions':'pigon','Event photos':'events','Photo diary':'diary',Marketing:'about'};
+ const hub=P(cx,cy),go={Designs:'posters','Team 9477':'team-9477','Pigon Productions':'pigon','Events and shoots':'events','Photo diary':'diary',Marketing:'about'};
  const link=(txt,h,[x,y])=>`<a href="#${go[txt]}">${h}<circle class="hit" cx="${x}" cy="${y}" r="${mid?26:20}"/></a>`;
  const name=([x,y],txt,s,dy=0,big2)=>link(txt,`<text x="${x+s*(lw+(mid?10:6))}" y="${y+6+dy}" text-anchor="${s>0?'start':'end'}"${big2?` style="font-weight:800;font-size:${mid?22:17}px"`:''}>${txt}</text>`,[x,y]);
  const stopAt=big?{gold:[P(C-3.3,3.3),P(C-9.5,R/2+.33)],blue:[P(cx,2.7),P(C-9.7,R-3.3),P(cx,7.2)]}:{gold:[P(3.6,cy),P(C-2.7,cy)],blue:[P(C-2.7,T+1),P(cx,T+6.2)]};
-  if(big)t.push(name([stopAt.gold[0][0]+8,stopAt.gold[0][1]],'Designs',1,8),name(stopAt.gold[1],'Team 9477',1),name(stopAt.blue[0],'Pigon Productions',-1),name([stopAt.blue[1][0]+8,stopAt.blue[1][1]],'Photo diary',1,8),name(stopAt.blue[2],'Event photos',1),name(hub,'Marketing',1,31,1));
+  if(big)t.push(name([stopAt.gold[0][0]+8,stopAt.gold[0][1]],'Designs',1,8),name(stopAt.gold[1],'Team 9477',1),name(stopAt.blue[0],'Pigon Productions',-1),name([stopAt.blue[1][0]+8,stopAt.blue[1][1]],'Photo diary',1,8),name(stopAt.blue[2],'Events and shoots',1),name(hub,'Marketing',1,31,1));
  else{const u=(p,s)=>link(s,`<text x="${p[0]}" y="${p[1]+(mid?34:25)}" text-anchor="middle">${s}</text>`,p);t.push(u(stopAt.gold[0],'Designs'),u(stopAt.gold[1],'Team 9477'),u(stopAt.blue[0],'Pigon Productions'),name(stopAt.blue[1],'Photo diary',1),name(hub,'Marketing',1,mid?-23:-18,1))}
  for(const f in stopAt)stopAt[f].forEach(p=>t.push(ring(p,f)));
  t.push(`<circle cx="${hub[0]}" cy="${hub[1]}" r="${lw*1.05}" fill="#fff" stroke="#12152f" stroke-width="${lw*.42}"/>`);
